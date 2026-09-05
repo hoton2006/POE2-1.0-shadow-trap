@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoE2 0.5.5 瓦拉什塔門徒（Disciple of Varashta）Lv1–65 開荒指南</title>
+<meta name="description" content="整合 BlazeworksTV 與 ds_lily 兩套 0.5.5 Djinn Sorceress 開荒指南，從 Lv1 到 Lv65 的技能、輔助、裝備、被動與任務重點。">
+<style>
+:root{
+  --bg:#0c0b0a;--panel:#151310;--panel2:#1b1814;--line:#32291f;
+  --text:#eee5d5;--muted:#aa9c88;--gold:#d5a94c;--red:#b24b3a;
+  --green:#72a56f;--blue:#6f92b9;--chip:#221d17;--shadow:0 16px 45px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+radial-gradient(circle at 15% 0%,rgba(119,71,29,.16),transparent 34rem),
+linear-gradient(180deg,#0b0a09,#100e0c 42rem,#0c0b0a);
+color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+a{color:#e4bd65;text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,5vw,4.4rem);line-height:1.06;margin:.35rem 0 1rem;max-width:1000px}
+.lead{font-size:1.07rem;color:#cbbda8;max-width:850px}
+.badges,.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badge,.filter{background:var(--chip);border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-size:.85rem;color:#cdbda6}
+.filter{cursor:pointer}
+.filter.active{border-color:var(--gold);color:#ffe2a2;background:#2a2114}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-top:28px}
+.card{background:linear-gradient(180deg,rgba(27,24,20,.96),rgba(19,17,14,.96));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.card-pad{padding:20px}
+.card h2,.card h3{margin-top:0}
+.callout{border-left:3px solid var(--gold)}
+.callout strong{color:#f4d38e}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:13px;border:1px solid var(--line);border-radius:10px;background:#12100e}
+.stat b{display:block;color:var(--gold);font-size:1.15rem}
+nav.sticky{position:sticky;top:0;z-index:10;background:rgba(12,11,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;overflow:auto;gap:8px;padding:10px 20px;max-width:1180px;margin:auto}
+.navin a{white-space:nowrap;padding:6px 10px;border-radius:8px;color:#c9baa4}
+.navin a:hover{background:#211b15;text-decoration:none}
+main{padding:34px 0 80px}
+section{scroll-margin-top:68px;margin-bottom:38px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.section-title h2{font-family:Georgia,"Noto Serif TC",serif;font-size:1.8rem;margin:0}
+.small{color:var(--muted);font-size:.9rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.source-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.timeline{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:115px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.level{padding:16px;background:#211b14;border-right:1px solid var(--line)}
+.level b{font-size:1.15rem;color:#f2cc7a}
+.stepbody{padding:16px 18px}
+.stepbody h3{margin:0 0 8px;font-size:1.04rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.mini{background:#11100e;border:1px solid #2a241d;border-radius:9px;padding:12px}
+.mini h4{margin:0 0 7px;color:#dbbd82;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em}
+ul{margin:.35rem 0 .2rem;padding-left:1.25rem}
+li{margin:.2rem 0}
+.skill{color:#f0d597;font-weight:650}
+.en{color:#c7b395}
+.alert{border:1px solid #5b382c;background:#211512;border-radius:10px;padding:12px 14px}
+.good{border-color:#315137;background:#111b13}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rotation{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#0e0d0c;border:1px solid var(--line);padding:13px;border-radius:10px;overflow:auto;color:#ead4ac}
+.checklist label{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #2d261f}
+.checklist input{margin-top:5px;accent-color:#c79a45}
+.table{width:100%;border-collapse:collapse;font-size:.92rem}
+.table th,.table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+.table th{color:#d9b76f}
+footer{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--muted);font-size:.88rem}
+@media(max-width:820px){
+.hero-grid,.compare,.grid2,.cols{grid-template-columns:1fr}
+.step{grid-template-columns:1fr}
+.level{border-right:0;border-bottom:1px solid var(--line)}
+.stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">Path of Exile 2 · 0.5.5 · League Start</div>
+<h1>瓦拉什塔門徒（Disciple of Varashta）<br>Lv1 → Lv65 合併開荒指南</h1>
+<p class="lead">整合 BlazeworksTV「SSF Sand & Fire」與 ds_lily「Djinn Sorceress Leveling」兩套 0.5.5 路線。目標不是逐字照搬任何一套，而是保留兩邊最實用的優點：前期高速、轉職穩定、Boss 傷害高，而且 Lv65 可以自然銜接終局。</p>
+<div class="badges">
+<span class="badge">繁中＋重要英文名</span><span class="badge">Lv1–21 手榴彈（Grenades）</span>
+<span class="badge">Lv21+ 精靈（Djinn）</span><span class="badge">幽魂（Spectre）進程</span>
+<span class="badge">SSF / League Start 友善</span>
+</div>
+<div class="hero-grid">
+<div class="card card-pad callout">
+<h2>推薦合併策略</h2>
+<p><strong>Lv1–21：</strong>採用 BlazeworksTV 的弩＋手榴彈（Crossbow + Grenades）路線。它對武器與技能需求明確，而且第一次昇華（First Ascendancy）前清怪、Boss 都穩。</p>
+<p><strong>Lv21–40：</strong>完成瓦拉什塔門徒（Disciple of Varashta）後，核心用凱拉莉的殘暴（Kelari's Brutality）上暴擊弱點（Critical Weakness），再連發凱拉莉的欺詐（Kelari's Deception）。冷卻空窗加入 ds_lily 的骨暴（Bonestorm）補傷。</p>
+<p><strong>Lv22 起：</strong>吸收 ds_lily 的幽魂（Spectre）路線：先邪教弓手（Cultist Archer），Act 3 再轉瓦爾守衛（Vaal Guard）；Interlude 優先找有火花（Spark）的充能狂熱者（Powered Zealot）。</p>
+<p><strong>Lv36+：</strong>保留 BlazeworksTV 的集結（Muster）思路：增加不同種類的可復甦召喚物（Reviving Minions），讓 Spirit 同時變成傷害資源。</p>
+</div>
+<div class="card card-pad">
+<div class="stats">
+<div class="stat"><b>Lv21</b>第一次昇華轉型</div>
+<div class="stat"><b>7,000</b>Gold 預留洗點</div>
+<div class="stat"><b>Lv22</b>首隻幽魂（Spectre）</div>
+<div class="stat"><b>Lv40</b>Djinn 額外插槽</div>
+<div class="stat"><b>Lv65</b>再獲 Djinn 插槽</div>
+<div class="stat"><b>55 Spirit</b>Powered Zealot 判別點</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="sticky"><div class="navin">
+<a href="#compare">兩套優點</a><a href="#timeline">Lv1–65 流程</a><a href="#gems">技能總表</a>
+<a href="#gear">裝備</a><a href="#passives">被動</a><a href="#quests">必做任務</a>
+<a href="#spectre">幽魂</a><a href="#boss">Boss 手法</a><a href="#check">Checklist</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="compare">
+<div class="section-title"><h2>兩套 Guide 點樣取長補短</h2><span class="small">合併原則</span></div>
+<div class="compare">
+<div class="card card-pad">
+<div class="source-tag">BlazeworksTV</div>
+<h3>保留的優點</h3>
+<ul>
+<li>Lv1–21 手榴彈（Grenades）路線非常直觀。</li>
+<li>明確要求儲 <b>7,000 Gold</b>，Lv21 轉瓦拉什塔後即時洗點。</li>
+<li>Act 1–2 就開始搜尋 <span class="skill">+召喚物技能等級（+Level to Minion Skills）</span>。</li>
+<li>緊繃弩（Tense Crossbow）整裝步驟完整。</li>
+<li>Campaign 防禦優先護甲（Armour）或護甲／能量護盾（Armour / Energy Shield）。</li>
+<li>Lv36+ 用集結（Muster）鼓勵多種類召喚物。</li>
+</ul>
+</div>
+<div class="card card-pad">
+<div class="source-tag">ds_lily</div>
+<h3>加入的優點</h3>
+<ul>
+<li>轉職後凱拉莉（Kelari）技能實際 Rotation 更清楚。</li>
+<li>骨暴（Bonestorm）用來填 Command Skill 冷卻空窗。</li>
+<li>Lv22 → Act 3 → Interlude 有清楚幽魂（Spectre）升級路線。</li>
+<li>權杖（Sceptre）詞綴優先：Spirit / +Minion Levels / Allies Damage。</li>
+<li>提醒 Djinn 插槽會在 Lv40、65、90 增加。</li>
+<li>充能狂熱者（Powered Zealot）要用 <b>55 Spirit + 實際會放 Spark</b> 判斷。</li>
+</ul>
+</div>
+</div>
+<div class="alert good" style="margin-top:14px"><b>合併決定：</b>不採用 ds_lily Lv1 的精髓吸取（Essence Drain）作主線，因為今版網站定位係「最少轉換、易照跟」。前期固定 Grenades，Lv21 才一次轉成真正 Varashta。</div>
+</section>
+
+<section id="timeline">
+<div class="section-title"><h2>Lv1 → Lv65 實戰流程</h2><span class="small">每 5–10 級看一次即可</span></div>
+<div class="timeline">
+
+<div class="step"><div class="level"><b>Lv1–5</b><br><span class="small">起步</span></div><div class="stepbody">
+<h3>目標：盡快進入弩＋手榴彈（Crossbow + Grenades）</h3>
+<div class="cols">
+<div class="mini"><h4>技能</h4><ul><li>爆炸手榴彈（Explosive Grenade）</li><li>冰霜炸彈（Frost Bomb）</li></ul></div>
+<div class="mini"><h4>輔助</h4><ul><li>多重射擊 I（Multishot I）</li><li>元素武裝 I（Elemental Armament I）</li></ul></div>
+<div class="mini"><h4>裝備</h4><ul><li>任何高點傷弩（Crossbow）</li><li>鞋先看移動速度（Movement Speed）</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv6–13</b><br><span class="small">Act 1</span></div><div class="stepbody">
+<h3>加入控場；開始留意轉職裝</h3>
+<div class="cols">
+<div class="mini"><h4>技能</h4><ul><li>閃光手榴彈（Flash Grenade）</li><li>爆炸手榴彈（Explosive Grenade）</li><li>冰霜炸彈（Frost Bomb）</li></ul></div>
+<div class="mini"><h4>被動方向</h4><ul><li>元素之力（Elemental Force）</li><li>向利用元素（Exploit the Elements）推進</li></ul></div>
+<div class="mini"><h4>已經要做</h4><ul><li>商店 Regex：<code>"minion skills|movement"</code></li><li>留 +召喚物技能等級裝</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv14–20</b><br><span class="small">Power Spike</span></div><div class="stepbody">
+<h3>毒氣＋爆炸引爆；開始為 Lv21 存資源</h3>
+<div class="cols">
+<div class="mini"><h4>清圖</h4><div class="rotation">毒氣手榴彈（Gas Grenade） → 爆炸手榴彈（Explosive Grenade） → 閃光手榴彈（Flash Grenade）</div></div>
+<div class="mini"><h4>Boss</h4><div class="rotation">冰霜炸彈（Frost Bomb） → Gas → Explosive → Flash</div></div>
+<div class="mini"><h4>硬性準備</h4><ul><li>儲 ≥ 7,000 Gold</li><li>+Minion 頭盔／權杖／項鍊留低</li><li>唔好再重資投入舊 Crossbow</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv21</b><br><span class="small">最大轉折</span></div><div class="stepbody">
+<h3>第一次昇華：瓦拉什塔門徒（Disciple of Varashta）</h3>
+<div class="cols">
+<div class="mini"><h4>核心</h4><ul><li>凱拉莉的殘暴（Kelari's Brutality）</li><li>凱拉莉的欺詐（Kelari's Deception）</li></ul></div>
+<div class="mini"><h4>動作</h4><ul><li>用 Hooded One 大幅洗點</li><li>Crossbow 套裝退役</li><li>轉權杖（Sceptre）＋防禦裝</li></ul></div>
+<div class="mini"><h4>Rotation</h4><div class="rotation">Kelari's Brutality → Kelari's Deception × 連發</div></div>
+</div>
+<div class="alert" style="margin-top:12px">Command Skill 冷卻時，用骨暴（Bonestorm）補傷；如果你覺得 Bonestorm 手感差，可以較早偏向召喚物＋火牆（Minions + Flame Wall）。</div>
+</div></div>
+
+<div class="step"><div class="level"><b>Lv22–28</b><br><span class="small">Act 2</span></div><div class="stepbody">
+<h3>把 Varashta 主體補齊，開始幽魂（Spectre）進程</h3>
+<div class="cols">
+<div class="mini"><h4>技能</h4><ul><li>撲躍（Pounce）＋死亡標記（Mark for Death）</li><li>痛苦奉獻（Pain Offering）</li><li>骨暴（Bonestorm）作冷卻填充</li></ul></div>
+<div class="mini"><h4>幽魂</h4><ul><li>Lv22：Freythorn 找邪教弓手（Cultist Archer）</li><li>混沌箭／類 Toxic Rain 清圖輔助</li></ul></div>
+<div class="mini"><h4>裝備</h4><ul><li>權杖：Spirit &gt; +Minion Levels &gt; Allies Damage</li><li>其餘：抗性＋生命</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv29–36</b><br><span class="small">成型</span></div><div class="stepbody">
+<h3>單體快速上升；準備集結（Muster）</h3>
+<div class="cols">
+<div class="mini"><h4>被動重點</h4><ul><li>不死大祭司（Archon of Undeath）</li><li>Command Skill 冷卻恢復相關節點</li></ul></div>
+<div class="mini"><h4>Boss 工具</h4><ul><li>雷暴（Thunderstorm）</li><li>活體閃電（Living Lightning）</li><li>Pounce + Mark for Death</li></ul></div>
+<div class="mini"><h4>Lv36</h4><ul><li>把集結（Muster）加入 Djinn 核心技能</li><li>開始追求不同 Reviving Minion 種類</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv37–40</b><br><span class="small">Act 3</span></div><div class="stepbody">
+<h3>第二次昇華前後；Act 3 幽魂升級</h3>
+<div class="cols">
+<div class="mini"><h4>幽魂</h4><ul><li>Utzaal 換瓦爾守衛（Vaal Guard）</li><li>以 Grenade 類攻擊輔助清圖</li></ul></div>
+<div class="mini"><h4>昇華</h4><ul><li>第二組昇華點進魯贊（Ruzhan）路線</li><li>取得魯贊的陷阱（Ruzhan's Trap）</li></ul></div>
+<div class="mini"><h4>Lv40</h4><ul><li>Djinn 獲得額外技能插槽</li><li>重新整理 Support 配置</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv41–50</b><br><span class="small">Act 4</span></div><div class="stepbody">
+<h3>主體已完成：現在主要是補防禦與 Spirit</h3>
+<div class="cols">
+<div class="mini"><h4>清圖</h4><div class="rotation">Ruzhan's Trap → Kelari's Deception</div></div>
+<div class="mini"><h4>Rare / Boss</h4><div class="rotation">Pounce → Pain Offering → Brutality → Trap → Deception</div></div>
+<div class="mini"><h4>防禦</h4><ul><li>護甲（Armour）或 Armour/ES</li><li>三抗盡量接近上限</li><li>鞋維持高移速</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv51–60</b><br><span class="small">Interlude</span></div><div class="stepbody">
+<h3>擴充召喚物種類；優先取得終局幽魂雛形</h3>
+<div class="cols">
+<div class="mini"><h4>Minion Variety</h4><ul><li>骷髏狙擊手（Skeletal Sniper）</li><li>骷髏縱火者（Skeletal Arsonist）</li><li>骷髏冰霜法師（Skeletal Frost Mage）</li><li>其他不同種類 Reviving Minions</li></ul></div>
+<div class="mini"><h4>Interlude 優先次序</h4><ul><li>先跑第 3 個 Interlude</li><li>Etched Ravine 找充能狂熱者（Powered Zealot）</li></ul></div>
+<div class="mini"><h4>Powered Zealot 判別</h4><ul><li>成本應為 55 Spirit</li><li>實際觀察會否施放火花（Spark）</li><li>Info 頁不會直接寫 Spark</li></ul></div>
+</div></div></div>
+
+<div class="step"><div class="level"><b>Lv61–65</b><br><span class="small">Map Prep</span></div><div class="stepbody">
+<h3>Campaign 收尾 → Early Endgame</h3>
+<div class="cols">
+<div class="mini"><h4>裝備目標</h4><ul><li>+召喚物技能等級（+Minion Levels）</li><li>Spirit</li><li>抗性（Resistances）</li><li>生命／ES／防禦</li></ul></div>
+<div class="mini"><h4>Lv65</h4><ul><li>Djinn 再獲額外插槽</li><li>開始評估 Endgame Pure ES 轉型</li></ul></div>
+<div class="mini"><h4>不要急做</h4><ul><li>Campaign 未完不要為追高 ES 犧牲抗性</li><li>先確保 Spirit 與 +Minion Levels</li></ul></div>
+</div></div></div>
+
+</div>
+</section>
+
+<section id="gems">
+<div class="section-title"><h2>技能（Skills）與輔助（Supports）總表</h2><span class="small">核心版本</span></div>
+<div class="card card-pad" style="overflow:auto">
+<table class="table">
+<tr><th>階段</th><th>技能</th><th>建議輔助</th><th>用途</th></tr>
+<tr><td>Lv1–21</td><td>爆炸手榴彈（Explosive Grenade）</td><td>多重射擊 I（Multishot I）、元素武裝 I（Elemental Armament I）</td><td>主輸出／引爆 Gas</td></tr>
+<tr><td>Lv6–21</td><td>閃光手榴彈（Flash Grenade）</td><td>多重射擊 I（Multishot I）、釘住 I（Pin I）</td><td>控場</td></tr>
+<tr><td>Lv14–21</td><td>毒氣手榴彈（Gas Grenade）</td><td>多重射擊 I（Multishot I）、元素武裝 I（Elemental Armament I）</td><td>大範圍清圖</td></tr>
+<tr><td>Lv21+</td><td>凱拉莉（Kelari, the Tainted Sands）</td><td>競標（Bidding）＋後續依插槽加入核心增傷</td><td>核心 Command Skill</td></tr>
+<tr><td>Lv21+</td><td>骨暴（Bonestorm）</td><td>活體閃電（Living Lightning）等</td><td>填 Command Skill 冷卻空窗</td></tr>
+<tr><td>Lv22+</td><td>撲躍（Pounce）</td><td>死亡標記（Mark for Death）</td><td>Boss Debuff／機動</td></tr>
+<tr><td>Lv22+</td><td>綁定幽魂（Bind Spectre）</td><td>依 Spectre 攻擊型態調整</td><td>額外輸出＋Muster 類型</td></tr>
+<tr><td>Lv36+</td><td>凱拉莉的欺詐（Kelari's Deception）</td><td>集結（Muster）</td><td>多種 Reviving Minion 轉為更多傷害</td></tr>
+</table>
+</div>
+</section>
+
+<section id="gear">
+<div class="section-title"><h2>裝備優先度</h2><span class="small">不要浪費 Currency</span></div>
+<div class="grid2">
+<div class="card card-pad"><h3>Lv1–21：Grenades</h3>
+<ul><li><b>弩（Crossbow）：</b>Flat Physical/Elemental → %Physical → Attack Speed → +Projectile Levels。</li>
+<li><b>鞋（Boots）：</b>Movement Speed &gt; Life &gt; Resistances。</li>
+<li><b>手套／戒指：</b>Flat Damage，Lightning 特別有利於 Shock。</li>
+<li><b>胸／頭：</b>Life + Armour + Resistances。</li>
+<li><b>項鍊：</b>+Projectile Levels；但見到 +Minion Levels 要留給 Lv21。</li></ul></div>
+<div class="card card-pad"><h3>Lv21+：Varashta</h3>
+<ul><li><b>權杖（Sceptre）：</b>Spirit &gt; +Minion Levels &gt; Allies deal % increased Damage。</li>
+<li><b>底材：</b>響骨權杖（Rattling Sceptre）有免費 Minion 很舒服，但好詞綴比底材更重要。</li>
+<li><b>頭／項鍊：</b>優先 +Minion Levels。</li>
+<li><b>其他：</b>先補 Resistances / Life，再追更高 ES。</li></ul></div>
+</div>
+<div class="alert good" style="margin-top:14px"><b>有用 Unique：</b>包覆黎明（Enfolding Dawn）提供大量 Spirit，對集結（Muster）路線特別強；發光步伐（Luminous Pace）／漫遊之慾（Wanderlust）則偏向跑圖舒適度。</div>
+</section>
+
+<section id="passives">
+<div class="section-title"><h2>被動樹（Passive Tree）思路</h2><span class="small">網站不偽造逐點座標</span></div>
+<div class="grid2">
+<div class="card card-pad"><h3>Lv1–21</h3><ul>
+<li>元素之力（Elemental Force）</li><li>利用元素（Exploit the Elements）</li><li>火焰吐息（Breath of Fire）附近元素傷害</li>
+</ul><p class="small">目的只係把 Grenade 過渡推得舒服；Lv21 會洗掉大部分。</p></div>
+<div class="card card-pad"><h3>Lv21+</h3><ul>
+<li>不死大祭司（Archon of Undeath）</li><li>Command Skill 冷卻恢復</li><li>召喚物傷害／Spirit 效率</li><li>新 Puppet Master 類 Command Skill 節點按路徑效率選取</li>
+</ul><p class="small">精確逐點仍建議打開原 Mobalytics Build Planner，因互動樹資料在公開文字頁沒有完整節點序列。</p></div>
+</div>
+</section>
+
+<section id="quests">
+<div class="section-title"><h2>Campaign 必做永久獎勵</h2><span class="small">優先 Spirit / Resist / Life</span></div>
+<div class="card card-pad" style="overflow:auto">
+<table class="table">
+<tr><th>章節</th><th>目標</th><th>永久收益</th><th>優先度</th></tr>
+<tr><td>Act 1</td><td>腐敗獸群的貝拉（Beira of the Rotten Pack）</td><td>+10% 冰冷抗性（Cold Resistance）</td><td>高</td></tr>
+<tr><td>Act 1</td><td>迷霧之王（The King in the Mists）</td><td>+30 Spirit</td><td>極高</td></tr>
+<tr><td>Act 1</td><td>燭光儀式（Candlemass, the Living Rite）</td><td>+20 最大生命（Maximum Life）</td><td>高</td></tr>
+<tr><td>Act 2</td><td>Garukhan 姊妹（Sisters of Garukhan）</td><td>+10% 閃電抗性（Lightning Resistance）</td><td>高</td></tr>
+<tr><td>Act 3</td><td>黑顎（Blackjaw, the Remnant）</td><td>+10% 火焰抗性（Fire Resistance）</td><td>高</td></tr>
+<tr><td>Act 3</td><td>沼澤女巫 Ignagduk（Ignagduk, the Bog Witch）</td><td>+30 Spirit</td><td>極高</td></tr>
+<tr><td>Act 4</td><td>部族醫藥（Tribal Medicine）</td><td>30% increased Armour, Evasion and Energy Shield</td><td>高</td></tr>
+<tr><td>Interlude</td><td>熔火神殿（Molten Shrine）</td><td>5% increased Maximum Life</td><td>高</td></tr>
+<tr><td>Interlude</td><td>萊薩拉（Lythara, the Wayward Spear）</td><td>+40 Spirit</td><td>極高</td></tr>
+</table>
+</div>
+</section>
+
+<section id="spectre">
+<div class="section-title"><h2>幽魂（Spectre）升級路線</h2><span class="small">吸收 ds_lily 的強項</span></div>
+<div class="grid2">
+<div class="card card-pad"><h3>Lv22：邪教弓手（Cultist Archer）</h3>
+<p>Freythorn 可取得。作為最早期 Bind Spectre 過渡，用 Chaos Arrow / 類 Toxic Rain 攻擊補清怪。</p></div>
+<div class="card card-pad"><h3>Act 3：瓦爾守衛（Vaal Guard）</h3>
+<p>Utzaal 換入，使用 Grenade 類技能，通常比前一隻過渡幽魂更適合中期。</p></div>
+<div class="card card-pad"><h3>Interlude：充能狂熱者（Powered Zealot）</h3>
+<p>先跑第 3 個 Interlude，在 Etched Ravine 尋找。目標係會施放火花（Spark）的版本。</p></div>
+<div class="card card-pad"><h3>如何確認是 Spark 版本</h3>
+<p><b>Spirit Cost = 55</b>，並實際觀察它有沒有 cast Spark。Guide 明確提醒：Info 頁不會直接標示。</p></div>
+</div>
+</section>
+
+<section id="boss">
+<div class="section-title"><h2>Boss Rotation</h2><span class="small">少按錯一次，比多 5% 面板更重要</span></div>
+<div class="card card-pad">
+<h3>Lv21–30</h3>
+<div class="rotation">撲躍（Pounce） → 死亡標記（Mark for Death） → 痛苦奉獻（Pain Offering） → 凱拉莉的殘暴（Kelari's Brutality） → 凱拉莉的欺詐（Kelari's Deception）連發 → 冷卻時骨暴（Bonestorm）</div>
+<h3 style="margin-top:20px">Lv36+</h3>
+<div class="rotation">Pounce → Pain Offering → Kelari's Brutality → 魯贊的陷阱（Ruzhan's Trap） → Kelari's Deception 連發 → 冷卻空窗 Bonestorm / Spectre</div>
+<p class="small">0.5.5 的凱拉莉的欺詐（Kelari's Deception）後續連續施放增傷有 300% more 上限；所以仍要重視連續施放，但不再無限疊高。</p>
+</div>
+</section>
+
+<section id="check">
+<div class="section-title"><h2>League Start Checklist</h2><span class="small">勾選狀態儲存在你的瀏覽器</span></div>
+<div class="card card-pad checklist" id="checks">
+<label><input type="checkbox"> Act 1 開始用 <code>"minion skills|movement"</code> 搜 Vendor</label>
+<label><input type="checkbox"> 找到可用緊繃弩（Tense Crossbow）</label>
+<label><input type="checkbox"> Lv14+ 已換毒氣手榴彈（Gas Grenade）</label>
+<label><input type="checkbox"> Lv21 前儲夠 7,000 Gold</label>
+<label><input type="checkbox"> 留到 +Minion Helmet / Sceptre / Amulet</label>
+<label><input type="checkbox"> 第一次昇華完成瓦拉什塔門徒（Disciple of Varashta）</label>
+<label><input type="checkbox"> Lv22 取得邪教弓手（Cultist Archer）幽魂</label>
+<label><input type="checkbox"> Act 3 取得 +30 Spirit</label>
+<label><input type="checkbox"> Act 3 換瓦爾守衛（Vaal Guard）</label>
+<label><input type="checkbox"> Lv36 起加入集結（Muster）思路</label>
+<label><input type="checkbox"> Lv40 已重新整理新增 Djinn 插槽</label>
+<label><input type="checkbox"> Interlude 優先取得 55 Spirit + Spark 的 Powered Zealot</label>
+<label><input type="checkbox"> Lythara +40 Spirit 已完成</label>
+<label><input type="checkbox"> Lv65 檢查新增 Djinn 插槽並準備 Endgame</label>
+</div>
+</section>
+
+<section>
+<div class="section-title"><h2>資料來源</h2><span class="small">本頁為整理／比較，不是原作者內容鏡像</span></div>
+<div class="card card-pad">
+<ul>
+<li><a href="https://mobalytics.gg/poe-2/profile/blazeworkstv/builds/0-5-ssf-minion2win-varashta-campaign-build-guide">BlazeworksTV — [0.5.5] SSF Sand & Fire Djinn Varashta</a></li>
+<li><a href="https://mobalytics.gg/poe-2/builds/djinn-sorceress-leveling">ds_lily — [0.5.5] Djinn Sorceress Leveling Guide</a></li>
+<li><a href="https://www.poe2wiki.net/">PoE2 Wiki</a></li>
+<li><a href="https://poe2db.tw/tw/">PoE2DB 繁中</a></li>
+</ul>
+<p class="small">更新基準：2026-09-05。遊戲仍會改版；如果 Patch Notes 改動技能、Ascendancy 或 Spectre，請先以遊戲現版資料為準。</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+PoE2 Varashta Leveling Companion · GitHub Pages ready · 本網站為玩家整理工具，與 Grinding Gear Games / Mobalytics 無關。
+</div></footer>
+
+<script>
+const checks=[...document.querySelectorAll('#checks input')];
+checks.forEach((c,i)=>{
+  c.checked=localStorage.getItem('poe2-varashta-check-'+i)==='1';
+  c.addEventListener('change',()=>localStorage.setItem('poe2-varashta-check-'+i,c.checked?'1':'0'));
+});
+</script>
+</body></html>
