@@ -1,402 +1,2333 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PoE2 0.5.5 瓦拉什塔門徒（Disciple of Varashta）Lv1–65 開荒指南</title>
-<meta name="description" content="整合 BlazeworksTV 與 ds_lily 兩套 0.5.5 Djinn Sorceress 開荒指南，從 Lv1 到 Lv65 的技能、輔助、裝備、被動與任務重點。">
-<style>
-:root{
-  --bg:#0c0b0a;--panel:#151310;--panel2:#1b1814;--line:#32291f;
-  --text:#eee5d5;--muted:#aa9c88;--gold:#d5a94c;--red:#b24b3a;
-  --green:#72a56f;--blue:#6f92b9;--chip:#221d17;--shadow:0 16px 45px rgba(0,0,0,.35)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:
-radial-gradient(circle at 15% 0%,rgba(119,71,29,.16),transparent 34rem),
-linear-gradient(180deg,#0b0a09,#100e0c 42rem,#0c0b0a);
-color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
-a{color:#e4bd65;text-decoration:none} a:hover{text-decoration:underline}
-.wrap{max-width:1180px;margin:auto;padding:0 20px}
-header{padding:56px 0 26px;border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--gold);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
-h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,5vw,4.4rem);line-height:1.06;margin:.35rem 0 1rem;max-width:1000px}
-.lead{font-size:1.07rem;color:#cbbda8;max-width:850px}
-.badges,.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.badge,.filter{background:var(--chip);border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-size:.85rem;color:#cdbda6}
-.filter{cursor:pointer}
-.filter.active{border-color:var(--gold);color:#ffe2a2;background:#2a2114}
-.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-top:28px}
-.card{background:linear-gradient(180deg,rgba(27,24,20,.96),rgba(19,17,14,.96));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.card-pad{padding:20px}
-.card h2,.card h3{margin-top:0}
-.callout{border-left:3px solid var(--gold)}
-.callout strong{color:#f4d38e}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{padding:13px;border:1px solid var(--line);border-radius:10px;background:#12100e}
-.stat b{display:block;color:var(--gold);font-size:1.15rem}
-nav.sticky{position:sticky;top:0;z-index:10;background:rgba(12,11,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.navin{display:flex;overflow:auto;gap:8px;padding:10px 20px;max-width:1180px;margin:auto}
-.navin a{white-space:nowrap;padding:6px 10px;border-radius:8px;color:#c9baa4}
-.navin a:hover{background:#211b15;text-decoration:none}
-main{padding:34px 0 80px}
-section{scroll-margin-top:68px;margin-bottom:38px}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
-.section-title h2{font-family:Georgia,"Noto Serif TC",serif;font-size:1.8rem;margin:0}
-.small{color:var(--muted);font-size:.9rem}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.source-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
-.timeline{display:grid;gap:12px}
-.step{display:grid;grid-template-columns:115px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.level{padding:16px;background:#211b14;border-right:1px solid var(--line)}
-.level b{font-size:1.15rem;color:#f2cc7a}
-.stepbody{padding:16px 18px}
-.stepbody h3{margin:0 0 8px;font-size:1.04rem}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.mini{background:#11100e;border:1px solid #2a241d;border-radius:9px;padding:12px}
-.mini h4{margin:0 0 7px;color:#dbbd82;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em}
-ul{margin:.35rem 0 .2rem;padding-left:1.25rem}
-li{margin:.2rem 0}
-.skill{color:#f0d597;font-weight:650}
-.en{color:#c7b395}
-.alert{border:1px solid #5b382c;background:#211512;border-radius:10px;padding:12px 14px}
-.good{border-color:#315137;background:#111b13}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.rotation{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#0e0d0c;border:1px solid var(--line);padding:13px;border-radius:10px;overflow:auto;color:#ead4ac}
-.checklist label{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #2d261f}
-.checklist input{margin-top:5px;accent-color:#c79a45}
-.table{width:100%;border-collapse:collapse;font-size:.92rem}
-.table th,.table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
-.table th{color:#d9b76f}
-footer{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--muted);font-size:.88rem}
-@media(max-width:820px){
-.hero-grid,.compare,.grid2,.cols{grid-template-columns:1fr}
-.step{grid-template-columns:1fr}
-.level{border-right:0;border-bottom:1px solid var(--line)}
-.stats{grid-template-columns:1fr 1fr}
-}
-@media(max-width:500px){.stats{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-<div class="wrap">
-<div class="eyebrow">Path of Exile 2 · 0.5.5 · League Start</div>
-<h1>瓦拉什塔門徒（Disciple of Varashta）<br>Lv1 → Lv65 合併開荒指南</h1>
-<p class="lead">整合 BlazeworksTV「SSF Sand & Fire」與 ds_lily「Djinn Sorceress Leveling」兩套 0.5.5 路線。目標不是逐字照搬任何一套，而是保留兩邊最實用的優點：前期高速、轉職穩定、Boss 傷害高，而且 Lv65 可以自然銜接終局。</p>
-<div class="badges">
-<span class="badge">繁中＋重要英文名</span><span class="badge">Lv1–21 手榴彈（Grenades）</span>
-<span class="badge">Lv21+ 精靈（Djinn）</span><span class="badge">幽魂（Spectre）進程</span>
-<span class="badge">SSF / League Start 友善</span>
-</div>
-<div class="hero-grid">
-<div class="card card-pad callout">
-<h2>推薦合併策略</h2>
-<p><strong>Lv1–21：</strong>採用 BlazeworksTV 的弩＋手榴彈（Crossbow + Grenades）路線。它對武器與技能需求明確，而且第一次昇華（First Ascendancy）前清怪、Boss 都穩。</p>
-<p><strong>Lv21–40：</strong>完成瓦拉什塔門徒（Disciple of Varashta）後，核心用凱拉莉的殘暴（Kelari's Brutality）上暴擊弱點（Critical Weakness），再連發凱拉莉的欺詐（Kelari's Deception）。冷卻空窗加入 ds_lily 的骨暴（Bonestorm）補傷。</p>
-<p><strong>Lv22 起：</strong>吸收 ds_lily 的幽魂（Spectre）路線：先邪教弓手（Cultist Archer），Act 3 再轉瓦爾守衛（Vaal Guard）；Interlude 優先找有火花（Spark）的充能狂熱者（Powered Zealot）。</p>
-<p><strong>Lv36+：</strong>保留 BlazeworksTV 的集結（Muster）思路：增加不同種類的可復甦召喚物（Reviving Minions），讓 Spirit 同時變成傷害資源。</p>
-</div>
-<div class="card card-pad">
-<div class="stats">
-<div class="stat"><b>Lv21</b>第一次昇華轉型</div>
-<div class="stat"><b>7,000</b>Gold 預留洗點</div>
-<div class="stat"><b>Lv22</b>首隻幽魂（Spectre）</div>
-<div class="stat"><b>Lv40</b>Djinn 額外插槽</div>
-<div class="stat"><b>Lv65</b>再獲 Djinn 插槽</div>
-<div class="stat"><b>55 Spirit</b>Powered Zealot 判別點</div>
-</div>
-</div>
-</div>
-</div>
-</header>
-
-<nav class="sticky"><div class="navin">
-<a href="#compare">兩套優點</a><a href="#timeline">Lv1–65 流程</a><a href="#gems">技能總表</a>
-<a href="#gear">裝備</a><a href="#passives">被動</a><a href="#quests">必做任務</a>
-<a href="#spectre">幽魂</a><a href="#boss">Boss 手法</a><a href="#check">Checklist</a>
-</div></nav>
-
-<main class="wrap">
-
-<section id="compare">
-<div class="section-title"><h2>兩套 Guide 點樣取長補短</h2><span class="small">合併原則</span></div>
-<div class="compare">
-<div class="card card-pad">
-<div class="source-tag">BlazeworksTV</div>
-<h3>保留的優點</h3>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="POE2 1.0.0 正式版更新：繁中昇華翻譯、Patch Notes 重點、Build 分析及互動計算器。"><title>POE2 1.0.0｜更新翻譯與 Build 分析</title><style>
+:root{color-scheme:dark;--bg:#111518;--panel:#191f24;--line:#343d43;--text:#e5e3dc;--muted:#a1aab0;--gold:#d8bd83;--green:#80c4a0;--red:#ef9a91;--side:285px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.8;font-size:15px}a{color:var(--gold)}button,input{font:inherit}button{cursor:pointer;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px}button:hover,a:hover{color:#fff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.top{height:66px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:#111518f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.brand{font-weight:800;color:var(--gold);letter-spacing:.09em;white-space:nowrap}.top .spacer{flex:1}.top input{width:min(36vw,390px);padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:#0e1215;color:var(--text)}.layout{max-width:1600px;margin:auto;display:grid;grid-template-columns:var(--side) minmax(0,1fr)}aside{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:20px 12px 35px}.navgroup{color:var(--gold);font-size:12px;font-weight:700;margin:18px 8px 8px;letter-spacing:.03em}aside a{display:block;text-decoration:none;font-size:13px;color:var(--muted);padding:6px 9px;border-radius:5px;line-height:1.5}aside a:hover,aside a.active{color:var(--gold);background:var(--panel)}main{min-width:0;padding:35px clamp(16px,4vw,62px) 80px;max-width:1150px}.hero{padding:28px 0 30px;border-bottom:1px solid var(--line)}.eyebrow,.set-heading>span{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:800}h1{font-size:clamp(30px,5vw,54px);line-height:1.18;margin:10px 0 14px;color:var(--gold);letter-spacing:-.025em}.hero p{color:var(--muted);max-width:780px}.jump{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.jump a{text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:8px 14px;background:var(--panel)}.set-heading{margin:45px 0 15px}.set-heading h2{font-size:29px;margin:6px 0 13px;color:var(--gold)}.chapter{padding:25px 0 35px;border-bottom:1px solid var(--line)}.chapter>h2{font-size:24px;margin:0 0 22px;color:var(--gold);line-height:1.45}.chapter h3{font-size:19px;color:#e2c894;margin:27px 0 9px;border-left:3px solid #a48c5c;padding-left:10px}.chapter h4{font-size:16px;color:#d2c6ad;margin:23px 0 8px}.chapter p{margin:10px 0 14px}.chapter ul{padding-left:24px;margin:9px 0 16px}.chapter li{margin:4px 0}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:16px 0 21px;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);min-width:95px}th{background:#252d32;color:var(--gold);font-weight:650}tr:nth-child(even){background:#1b2227}tr:last-child td{border-bottom:0}td[style*="right"],th[style*="right"]{font-variant-numeric:tabular-nums;white-space:nowrap}blockquote{border-left:3px solid #947c50;padding:9px 15px;margin:15px 0;background:var(--panel);color:var(--muted)}blockquote p{margin:0}code{color:var(--gold);overflow-wrap:anywhere;background:var(--panel);padding:2px 5px;border-radius:4px}.positive{color:var(--green)}.negative{color:var(--red)}.viz,.calculator{margin:18px 0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.metric{margin:8px 0 15px}.metric>b{font-size:13px}.barline{display:flex;align-items:center;gap:12px;margin:5px 0;font-size:12px}.barline>span{width:40px;color:var(--muted)}.barline>strong{min-width:65px;text-align:right;font-variant-numeric:tabular-nums}.track{height:10px;background:#313a40;border-radius:10px;overflow:hidden;flex:1;min-width:0}.track i{display:block;height:100%;border-radius:10px}.track .old{background:#84919d}.track .good{background:#75b899}.track .bad{background:#d77c72}.calculator label{display:flex;justify-content:space-between;gap:10px;margin:15px 0 3px}.calculator output{color:var(--gold);font-weight:700}.calculator input{width:100%;accent-color:#c7a765}.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 10px}.calc-results>div{padding:12px;background:#111518;border-radius:7px;border:1px solid var(--line)}.calc-results strong{display:block;color:var(--gold);font-size:25px;font-variant-numeric:tabular-nums;line-height:1.4}.calc-results small,.note,.scoreline small,.radius small{color:var(--muted);font-size:12px}.scoreline{display:grid;grid-template-columns:minmax(150px,1.6fr) minmax(40px,1fr) 40px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.scoreline:last-child{border:0}.scoreline b{font-size:14px}.scoreline small{display:block}.scoreline strong{text-align:right;color:var(--green)}.radius{display:flex;align-items:center;gap:16px}.radius svg{width:55%;max-width:300px}.radius strong,.radius small{display:block}.search-results{position:fixed;right:20px;top:66px;width:min(540px,calc(100vw - 40px));max-height:65vh;overflow:auto;z-index:30;background:#20282e;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:10px;box-shadow:0 12px 35px #0008}.search-results a{display:block;padding:9px 10px;border-bottom:1px solid var(--line);text-decoration:none}.search-results small{display:block;color:var(--muted)}[hidden]{display:none!important}.mobile-menu{display:none}.backtop{position:fixed;bottom:18px;right:18px;z-index:15}.footer{font-size:13px;color:var(--muted);margin-top:24px}.light{color-scheme:light;--bg:#f6f4ef;--panel:#fffdf7;--line:#ddd5c7;--text:#292721;--muted:#625f58;--gold:#795918;--green:#207447;--red:#a83832}.light .top{background:#f6f4eff5}.light .top input,.light .calc-results>div{background:#fff}.light th,.light tr:nth-child(even),.light .search-results{background:#f0ece3}.light .chapter h3,.light .chapter h4{color:#785a26}.light a:hover,.light button:hover{color:#261c05}@media(max-width:850px){.layout{display:block}aside{display:none;position:fixed;top:66px;left:0;width:min(85vw,320px);z-index:25;background:var(--bg);box-shadow:8px 0 25px #0006}aside.open{display:block}.mobile-menu{display:block}.top{padding:0 10px;gap:8px}.brand{font-size:12px}.top input{width:100%;min-width:0}.top .spacer{display:none}.top button{padding:6px 9px;white-space:nowrap}main{padding-top:15px}.chapter>h2{font-size:21px}.set-heading h2{font-size:24px}th,td{padding:9px;min-width:85px}.radius{flex-wrap:wrap}.radius svg{width:100%}.backtop{right:10px;bottom:10px}}@media print{.top,aside,.backtop,.jump,.search-results{display:none!important}body{background:white;color:black}.layout{display:block}main{max-width:none;padding:0}.chapter{break-inside:auto}.table-wrap{overflow:visible}th,td{color:black!important}.calculator input{display:none}h1,h2,h3,h4{color:black!important}}
+</style></head><body><header class="top"><button class="mobile-menu" id="menu" aria-label="開關目錄" aria-expanded="false">☰</button><div class="brand">POE2 / 1.0.0</div><div class="spacer"></div><input type="search" id="search" placeholder="搜尋中英文技能／機制…" aria-label="搜尋網頁內容" autocomplete="off"><button id="theme">淺色</button></header><div class="search-results" id="results" hidden></div><div class="layout"><aside id="sidebar" aria-label="章節目錄"><div class="navgroup">SET 1 · 原文翻譯</div><a href="#set-1-1" data-nav="set-1-1">一、新昇華：騎士（Knight）</a><a href="#set-1-2" data-nav="set-1-2">二、新昇華：刺客（Assassin）</a><a href="#set-1-3" data-nav="set-1-3">三、新昇華：潛入者（Infiltrator）</a><a href="#set-1-4" data-nav="set-1-4">四、1.0.0 正式版更新公告（主要章節）</a><a href="#set-1-5" data-nav="set-1-5">五、玩家核心機制（Player Changes）</a><a href="#set-1-6" data-nav="set-1-6">六、被動天賦樹（Passive Skill Tree Changes）</a><a href="#set-1-7" data-nav="set-1-7">七、現有昇華（Ascendancy Changes）</a><a href="#set-1-8" data-nav="set-1-8">八、裝備、技能與終局主要改動</a><div class="navgroup">SET 2 · 重點整理及 Build 分析</div><a href="#set-2-1" data-nav="set-2-1">一、最重要的 20 項改動</a><a href="#set-2-2" data-nav="set-2-2">二、核心 Buff／Nerf 數值分析</a><a href="#set-2-3" data-nav="set-2-3">三、新昇華開發方向</a><a href="#set-2-4" data-nav="set-2-4">四、原有 Build 的 Buff／Nerf</a><a href="#set-2-5" data-nav="set-2-5">五、重要傳奇裝備 Watch List</a><a href="#set-2-6" data-nav="set-2-6">六、開荒／後期研究優先次序</a><a href="#set-2-7" data-nav="set-2-7">七、研究結論</a><a href="#set-2-8" data-nav="set-2-8">八、資料範圍及限制</a></aside><main><div class="hero"><div class="eyebrow">PATH OF EXILE 2 · FULL RELEASE</div><h1>瓦爾克拉斯征服者<br>1.0.0 更新整理</h1><p>Conquerors of Wraeclast｜繁體中文＋英文原名。分為昇華及主要公告翻譯、Buff／Nerf 與 Build 研究兩套。新名稱未核實者為暫譯；完整英文公告尚未逐條翻譯。</p><div class="jump"><a href="#set-1">SET 1 · 翻譯</a><a href="#set-2">SET 2 · 重點分析</a><a href="https://poe2db.tw/tw/" target="_blank" rel="noopener">POE2DB 繁中</a></div></div><div class="set-heading" id="set-1"><span>SET 1</span><h2>原文翻譯</h2><blockquote>
+<p>本套收錄六張昇華圖片及上一次回答已翻譯的更新公告章節。不是全部 3,526 行 Patch Notes 的逐條翻譯。新名稱及未核實名稱均以暫譯處理，英文原名為準。</p>
+</blockquote>
+</div><section class="chapter" id="set-1-1" data-set="1"><h2>一、新昇華：騎士（Knight）</h2><p>決鬥者（Duelist）新昇華。</p>
+<h3>1.1 榮譽之誓（Honourbound）</h3>
 <ul>
-<li>Lv1–21 手榴彈（Grenades）路線非常直觀。</li>
-<li>明確要求儲 <b>7,000 Gold</b>，Lv21 轉瓦拉什塔後即時洗點。</li>
-<li>Act 1–2 就開始搜尋 <span class="skill">+召喚物技能等級（+Level to Minion Skills）</span>。</li>
-<li>緊繃弩（Tense Crossbow）整裝步驟完整。</li>
-<li>Campaign 防禦優先護甲（Armour）或護甲／能量護盾（Armour / Energy Shield）。</li>
-<li>Lv36+ 用集結（Muster）鼓勵多種類召喚物。</li>
+<li>獲得技能：榮譽之刃（Honourbound Blade）。</li>
+<li>存在範圍（Presence）內有稀有或傳奇怪物時，每 2 秒獲得 4 點英勇（Valour）。</li>
+<li>每消耗 10 點榮耀（Glory），獲得 4 點英勇。</li>
 </ul>
-</div>
-<div class="card card-pad">
-<div class="source-tag">ds_lily</div>
-<h3>加入的優點</h3>
+<p><strong>榮譽之刃（Honourbound Blade）</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>攻擊；觸發、近戰、範圍效果</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>15／64</td>
+</tr>
+</tbody>
+</table></div>
+<p>在戰鬥中累積英勇，使你進入榮譽之誓狀態，令打擊（Strike）消耗英勇，向前方釋放正義之波（Waves of Justice）。</p>
 <ul>
-<li>轉職後凱拉莉（Kelari）技能實際 Rotation 更清楚。</li>
-<li>骨暴（Bonestorm）用來填 Command Skill 冷卻空窗。</li>
-<li>Lv22 → Act 3 → Interlude 有清楚幽魂（Spectre）升級路線。</li>
-<li>權杖（Sceptre）詞綴優先：Spirit / +Minion Levels / Allies Damage。</li>
-<li>提醒 Djinn 插槽會在 Lv40、65、90 增加。</li>
-<li>充能狂熱者（Powered Zealot）要用 <b>55 Spirit + 實際會放 Spark</b> 判斷。</li>
+<li>達到最大英勇時進入榮譽之誓狀態。</li>
+<li>處於此狀態時，打擊消耗 5 點英勇以觸發正義之波。</li>
+<li>處於此狀態時無法獲得英勇，並視為擁有最大英勇。</li>
 </ul>
-</div>
-</div>
-<div class="alert good" style="margin-top:14px"><b>合併決定：</b>不採用 ds_lily Lv1 的精髓吸取（Essence Drain）作主線，因為今版網站定位係「最少轉換、易照跟」。前期固定 Grenades，Lv21 才一次轉成真正 Varashta。</div>
-</section>
-
-<section id="timeline">
-<div class="section-title"><h2>Lv1 → Lv65 實戰流程</h2><span class="small">每 5–10 級看一次即可</span></div>
-<div class="timeline">
-
-<div class="step"><div class="level"><b>Lv1–5</b><br><span class="small">起步</span></div><div class="stepbody">
-<h3>目標：盡快進入弩＋手榴彈（Crossbow + Grenades）</h3>
-<div class="cols">
-<div class="mini"><h4>技能</h4><ul><li>爆炸手榴彈（Explosive Grenade）</li><li>冰霜炸彈（Frost Bomb）</li></ul></div>
-<div class="mini"><h4>輔助</h4><ul><li>多重射擊 I（Multishot I）</li><li>元素武裝 I（Elemental Armament I）</li></ul></div>
-<div class="mini"><h4>裝備</h4><ul><li>任何高點傷弩（Crossbow）</li><li>鞋先看移動速度（Movement Speed）</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv6–13</b><br><span class="small">Act 1</span></div><div class="stepbody">
-<h3>加入控場；開始留意轉職裝</h3>
-<div class="cols">
-<div class="mini"><h4>技能</h4><ul><li>閃光手榴彈（Flash Grenade）</li><li>爆炸手榴彈（Explosive Grenade）</li><li>冰霜炸彈（Frost Bomb）</li></ul></div>
-<div class="mini"><h4>被動方向</h4><ul><li>元素之力（Elemental Force）</li><li>向利用元素（Exploit the Elements）推進</li></ul></div>
-<div class="mini"><h4>已經要做</h4><ul><li>商店 Regex：<code>"minion skills|movement"</code></li><li>留 +召喚物技能等級裝</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv14–20</b><br><span class="small">Power Spike</span></div><div class="stepbody">
-<h3>毒氣＋爆炸引爆；開始為 Lv21 存資源</h3>
-<div class="cols">
-<div class="mini"><h4>清圖</h4><div class="rotation">毒氣手榴彈（Gas Grenade） → 爆炸手榴彈（Explosive Grenade） → 閃光手榴彈（Flash Grenade）</div></div>
-<div class="mini"><h4>Boss</h4><div class="rotation">冰霜炸彈（Frost Bomb） → Gas → Explosive → Flash</div></div>
-<div class="mini"><h4>硬性準備</h4><ul><li>儲 ≥ 7,000 Gold</li><li>+Minion 頭盔／權杖／項鍊留低</li><li>唔好再重資投入舊 Crossbow</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv21</b><br><span class="small">最大轉折</span></div><div class="stepbody">
-<h3>第一次昇華：瓦拉什塔門徒（Disciple of Varashta）</h3>
-<div class="cols">
-<div class="mini"><h4>核心</h4><ul><li>凱拉莉的殘暴（Kelari's Brutality）</li><li>凱拉莉的欺詐（Kelari's Deception）</li></ul></div>
-<div class="mini"><h4>動作</h4><ul><li>用 Hooded One 大幅洗點</li><li>Crossbow 套裝退役</li><li>轉權杖（Sceptre）＋防禦裝</li></ul></div>
-<div class="mini"><h4>Rotation</h4><div class="rotation">Kelari's Brutality → Kelari's Deception × 連發</div></div>
-</div>
-<div class="alert" style="margin-top:12px">Command Skill 冷卻時，用骨暴（Bonestorm）補傷；如果你覺得 Bonestorm 手感差，可以較早偏向召喚物＋火牆（Minions + Flame Wall）。</div>
-</div></div>
-
-<div class="step"><div class="level"><b>Lv22–28</b><br><span class="small">Act 2</span></div><div class="stepbody">
-<h3>把 Varashta 主體補齊，開始幽魂（Spectre）進程</h3>
-<div class="cols">
-<div class="mini"><h4>技能</h4><ul><li>撲躍（Pounce）＋死亡標記（Mark for Death）</li><li>痛苦奉獻（Pain Offering）</li><li>骨暴（Bonestorm）作冷卻填充</li></ul></div>
-<div class="mini"><h4>幽魂</h4><ul><li>Lv22：Freythorn 找邪教弓手（Cultist Archer）</li><li>混沌箭／類 Toxic Rain 清圖輔助</li></ul></div>
-<div class="mini"><h4>裝備</h4><ul><li>權杖：Spirit &gt; +Minion Levels &gt; Allies Damage</li><li>其餘：抗性＋生命</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv29–36</b><br><span class="small">成型</span></div><div class="stepbody">
-<h3>單體快速上升；準備集結（Muster）</h3>
-<div class="cols">
-<div class="mini"><h4>被動重點</h4><ul><li>不死大祭司（Archon of Undeath）</li><li>Command Skill 冷卻恢復相關節點</li></ul></div>
-<div class="mini"><h4>Boss 工具</h4><ul><li>雷暴（Thunderstorm）</li><li>活體閃電（Living Lightning）</li><li>Pounce + Mark for Death</li></ul></div>
-<div class="mini"><h4>Lv36</h4><ul><li>把集結（Muster）加入 Djinn 核心技能</li><li>開始追求不同 Reviving Minion 種類</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv37–40</b><br><span class="small">Act 3</span></div><div class="stepbody">
-<h3>第二次昇華前後；Act 3 幽魂升級</h3>
-<div class="cols">
-<div class="mini"><h4>幽魂</h4><ul><li>Utzaal 換瓦爾守衛（Vaal Guard）</li><li>以 Grenade 類攻擊輔助清圖</li></ul></div>
-<div class="mini"><h4>昇華</h4><ul><li>第二組昇華點進魯贊（Ruzhan）路線</li><li>取得魯贊的陷阱（Ruzhan's Trap）</li></ul></div>
-<div class="mini"><h4>Lv40</h4><ul><li>Djinn 獲得額外技能插槽</li><li>重新整理 Support 配置</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv41–50</b><br><span class="small">Act 4</span></div><div class="stepbody">
-<h3>主體已完成：現在主要是補防禦與 Spirit</h3>
-<div class="cols">
-<div class="mini"><h4>清圖</h4><div class="rotation">Ruzhan's Trap → Kelari's Deception</div></div>
-<div class="mini"><h4>Rare / Boss</h4><div class="rotation">Pounce → Pain Offering → Brutality → Trap → Deception</div></div>
-<div class="mini"><h4>防禦</h4><ul><li>護甲（Armour）或 Armour/ES</li><li>三抗盡量接近上限</li><li>鞋維持高移速</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv51–60</b><br><span class="small">Interlude</span></div><div class="stepbody">
-<h3>擴充召喚物種類；優先取得終局幽魂雛形</h3>
-<div class="cols">
-<div class="mini"><h4>Minion Variety</h4><ul><li>骷髏狙擊手（Skeletal Sniper）</li><li>骷髏縱火者（Skeletal Arsonist）</li><li>骷髏冰霜法師（Skeletal Frost Mage）</li><li>其他不同種類 Reviving Minions</li></ul></div>
-<div class="mini"><h4>Interlude 優先次序</h4><ul><li>先跑第 3 個 Interlude</li><li>Etched Ravine 找充能狂熱者（Powered Zealot）</li></ul></div>
-<div class="mini"><h4>Powered Zealot 判別</h4><ul><li>成本應為 55 Spirit</li><li>實際觀察會否施放火花（Spark）</li><li>Info 頁不會直接寫 Spark</li></ul></div>
-</div></div></div>
-
-<div class="step"><div class="level"><b>Lv61–65</b><br><span class="small">Map Prep</span></div><div class="stepbody">
-<h3>Campaign 收尾 → Early Endgame</h3>
-<div class="cols">
-<div class="mini"><h4>裝備目標</h4><ul><li>+召喚物技能等級（+Minion Levels）</li><li>Spirit</li><li>抗性（Resistances）</li><li>生命／ES／防禦</li></ul></div>
-<div class="mini"><h4>Lv65</h4><ul><li>Djinn 再獲額外插槽</li><li>開始評估 Endgame Pure ES 轉型</li></ul></div>
-<div class="mini"><h4>不要急做</h4><ul><li>Campaign 未完不要為追高 ES 犧牲抗性</li><li>先確保 Spirit 與 +Minion Levels</li></ul></div>
-</div></div></div>
-
-</div>
-</section>
-
-
-<section id="gems">
-<div class="section-title"><h2>技能（Skills）與輔助（Supports）總表</h2><span class="small">完整 Lv1–65 版本</span></div>
-<div class="card card-pad" style="overflow:auto">
-<table class="table">
-<tr><th>階段</th><th>主技能／召喚物</th><th>建議輔助（Supports）</th><th>用途</th><th>何時替換／備註</th></tr>
-<tr><td>Lv1–5</td><td>爆炸手榴彈（Explosive Grenade）<br>冰霜炸彈（Frost Bomb）</td><td>爆炸手榴彈（Explosive Grenade）：多重射擊 I（Multishot I）、元素武裝 I（Elemental Armament I）</td><td>前期主輸出；冰霜炸彈（Frost Bomb）主要用於 Boss</td><td>保留到 Lv21；第一次昇華後整套弩／手榴彈（Crossbow / Grenades）退役</td></tr>
-<tr><td>Lv6–13</td><td>閃光手榴彈（Flash Grenade）<br>爆炸手榴彈（Explosive Grenade）</td><td>閃光手榴彈（Flash Grenade）：多重射擊 I（Multishot I）、釘住 I（Pin I）</td><td>控場＋主輸出</td><td>Lv14 後加入毒氣手榴彈（Gas Grenade）形成完整 Combo</td></tr>
-<tr><td>Lv14–20</td><td>毒氣手榴彈（Gas Grenade）<br>爆炸手榴彈（Explosive Grenade）<br>閃光手榴彈（Flash Grenade）</td><td>毒氣手榴彈（Gas Grenade）：多重射擊 I（Multishot I）、元素武裝 I（Elemental Armament I）</td><td>Gas → Explosive 引爆 → Flash 控場；Boss 前加冰霜炸彈（Frost Bomb）</td><td>Lv21 全部移除；此階段預留 +召喚物技能等級（+Level to Minion Skills）裝備與 7,000 Gold</td></tr>
-<tr><td>Lv21</td><td>凱拉莉的殘暴（Kelari's Brutality）<br>凱拉莉的欺詐（Kelari's Deception）</td><td>競標 I（Bidding I）優先放入核心凱拉莉（Kelari）技能；其他插槽補傷害／範圍</td><td>正式進入瓦拉什塔門徒（Disciple of Varashta）主體；Brutality 上暴擊弱點（Critical Weakness），Deception 連發輸出</td><td>兩招一路保留到 Lv65</td></tr>
-<tr><td>Lv21–28</td><td>骨暴（Bonestorm）<br>痛苦奉獻（Pain Offering）<br>撲躍（Pounce）</td><td>骨暴（Bonestorm）：活體閃電（Living Lightning）等可用增傷<br>痛苦奉獻（Pain Offering）：延長持續時間 I（Prolonged Duration I）<br>撲躍（Pounce）：死亡標記（Mark for Death）＋延長持續時間 I（Prolonged Duration I）</td><td>Bonestorm 填 Command Skill 冷卻空窗；Pain Offering 提升 Boss 輸出；Pounce 做機動與 Debuff</td><td>Bonestorm 後期如 Command Skill／Spectre 已夠強可逐步淡出</td></tr>
-<tr><td>Lv22–Act 3</td><td>綁定幽魂（Bind Spectre）→ 邪教弓手（Cultist Archer）</td><td>依幽魂（Spectre）攻擊型態補投射／範圍 Support；有最後喘息（Last Gasp）可優先考慮</td><td>第一隻實用幽魂（Spectre），補清圖與遠程輸出</td><td>Act 3 到 Utzaal 後建議換瓦爾守衛（Vaal Guard）</td></tr>
-<tr><td>Lv29–35</td><td>雷暴（Thunderstorm）</td><td>活體閃電（Living Lightning）</td><td>補 Boss 單體</td><td>Campaign 尾段仍可保留；插槽緊張時按手感調整</td></tr>
-<tr><td>Lv36+</td><td>凱拉莉的欺詐（Kelari's Deception）</td><td>競標 II（Bidding II）＋增幅範圍 II（Magnified Area II）＋集結（Muster）</td><td>主清圖／主爆發；集結（Muster）鼓勵更多不同種類可復甦召喚物（Reviving Minions）</td><td>Lv36 是第二個大成型點；之後主動增加 Minion 種類</td></tr>
-<tr><td>Lv37–40</td><td>綁定幽魂（Bind Spectre）→ 瓦爾守衛（Vaal Guard）</td><td>依 Grenade／投射類攻擊調整 Support</td><td>中期幽魂（Spectre）升級，補清圖</td><td>Interlude 後優先換充能狂熱者（Powered Zealot）</td></tr>
-<tr><td>第二次昇華後</td><td>魯贊的陷阱（Ruzhan's Trap）</td><td>競標 II（Bidding II）＋增幅範圍 II（Magnified Area II）＋集結（Muster）</td><td>火焰龍捲風（Fire Tornado）類 AoE；清圖與 Boss 都有用</td><td>Lv40–65 長期保留，與 Kelari's Deception 一齊作為主輸出核心</td></tr>
-<tr><td>Lv40+</td><td>精靈（Djinn）新增技能插槽</td><td>重新分配最佳 Support 到凱拉莉的欺詐（Kelari's Deception）與魯贊的陷阱（Ruzhan's Trap）</td><td>第一個需要重新整理整體連線的階段</td><td>優先確保兩個核心 Command Skill 的 Support 完整</td></tr>
-<tr><td>Lv41–50</td><td>骷髏狙擊手（Skeletal Sniper）<br>骷髏縱火者（Skeletal Arsonist）<br>骷髏冰霜法師（Skeletal Frost Mage）</td><td>最後喘息（Last Gasp）</td><td>建立不同種類召喚物，配合集結（Muster）</td><td>重點是不同種類，不是只堆很多同一種</td></tr>
-<tr><td>Lv50–55</td><td>骷髏牧師（Skeletal Cleric）<br>骷髏收割者（Skeletal Reaver）</td><td>最後喘息（Last Gasp）</td><td>進一步增加可復甦召喚物（Reviving Minions）種類</td><td>Spirit 夠先加，不要為湊種類拖垮核心 Spirit</td></tr>
-<tr><td>Interlude / Lv55+</td><td>綁定幽魂（Bind Spectre）→ 充能狂熱者（Powered Zealot）</td><td>最後喘息（Last Gasp）＋狂野碎片 I（Wildshards I）＋穿透 II（Pierce II）</td><td>後期主力幽魂之一；目標為會施放火花（Spark）的 55 Spirit 版本</td><td>Info 頁不一定直接寫 Spark；以 Spirit Cost = 55 並實際觀察施法確認</td></tr>
-<tr><td>Lv56–60</td><td>完整瓦拉什塔（Varashta）核心</td><td>Kelari's Deception／Ruzhan's Trap：競標 II（Bidding II）＋增幅範圍 II（Magnified Area II）＋集結（Muster）<br>痛苦奉獻（Pain Offering）：延長持續時間 II（Prolonged Duration II）＋增幅範圍 II（Magnified Area II）<br>撲躍（Pounce）：死亡標記（Mark for Death）＋延長持續時間 II（Prolonged Duration II）</td><td>Campaign 尾段接近完整形態</td><td>主要提升轉向 +召喚物技能等級（+Minion Levels）、Spirit、抗性（Resistances）與裝備品質</td></tr>
-<tr><td>Lv61–65</td><td>凱拉莉的欺詐（Kelari's Deception）<br>魯贊的陷阱（Ruzhan's Trap）<br>充能狂熱者（Powered Zealot）／其他 Reviving Minions</td><td>維持 Lv56–60 核心連線；依新增插槽與實際裝備微調</td><td>Campaign 收尾與 Early Endgame 準備</td><td>Lv65 再獲精靈（Djinn）插槽後重新整理 Support；開始評估純能量護盾（Pure Energy Shield）轉型，但先不要犧牲抗性與 Spirit</td></tr>
-</table>
-</div>
-
-<div class="grid2" style="margin-top:14px">
-<div class="card card-pad">
-<h3>清圖核心流程</h3>
-<div class="rotation">Lv1–20：毒氣手榴彈（Gas Grenade） → 爆炸手榴彈（Explosive Grenade） → 閃光手榴彈（Flash Grenade）</div>
-<div class="rotation" style="margin-top:8px">Lv21–35：凱拉莉的殘暴（Kelari's Brutality） → 凱拉莉的欺詐（Kelari's Deception） → 冷卻空窗骨暴（Bonestorm）</div>
-<div class="rotation" style="margin-top:8px">Lv36–65：魯贊的陷阱（Ruzhan's Trap） → 凱拉莉的欺詐（Kelari's Deception） → 幽魂（Spectre）／召喚物補刀</div>
-</div>
-<div class="card card-pad">
-<h3>Boss 核心流程</h3>
-<div class="rotation">撲躍（Pounce） → 死亡標記（Mark for Death） → 痛苦奉獻（Pain Offering） → 雷暴（Thunderstorm） → 凱拉莉的殘暴（Kelari's Brutality） → 魯贊的陷阱（Ruzhan's Trap） → 凱拉莉的欺詐（Kelari's Deception）連發</div>
-<p class="small" style="margin-top:10px">尚未取得魯贊的陷阱（Ruzhan's Trap）時直接略過；Command Skill 冷卻空窗再用骨暴（Bonestorm）。</p>
-</div>
-</div>
-</section>
-
-
-<section id="gear">
-<div class="section-title"><h2>裝備優先度</h2><span class="small">不要浪費 Currency</span></div>
-<div class="grid2">
-<div class="card card-pad"><h3>Lv1–21：Grenades</h3>
-<ul><li><b>弩（Crossbow）：</b>Flat Physical/Elemental → %Physical → Attack Speed → +Projectile Levels。</li>
-<li><b>鞋（Boots）：</b>Movement Speed &gt; Life &gt; Resistances。</li>
-<li><b>手套／戒指：</b>Flat Damage，Lightning 特別有利於 Shock。</li>
-<li><b>胸／頭：</b>Life + Armour + Resistances。</li>
-<li><b>項鍊：</b>+Projectile Levels；但見到 +Minion Levels 要留給 Lv21。</li></ul></div>
-<div class="card card-pad"><h3>Lv21+：Varashta</h3>
-<ul><li><b>權杖（Sceptre）：</b>Spirit &gt; +Minion Levels &gt; Allies deal % increased Damage。</li>
-<li><b>底材：</b>響骨權杖（Rattling Sceptre）有免費 Minion 很舒服，但好詞綴比底材更重要。</li>
-<li><b>頭／項鍊：</b>優先 +Minion Levels。</li>
-<li><b>其他：</b>先補 Resistances / Life，再追更高 ES。</li></ul></div>
-</div>
-<div class="alert good" style="margin-top:14px"><b>有用 Unique：</b>包覆黎明（Enfolding Dawn）提供大量 Spirit，對集結（Muster）路線特別強；發光步伐（Luminous Pace）／漫遊之慾（Wanderlust）則偏向跑圖舒適度。</div>
-</section>
-
-<section id="passives">
-<div class="section-title"><h2>被動樹（Passive Tree）思路</h2><span class="small">網站不偽造逐點座標</span></div>
-<div class="grid2">
-<div class="card card-pad"><h3>Lv1–21</h3><ul>
-<li>元素之力（Elemental Force）</li><li>利用元素（Exploit the Elements）</li><li>火焰吐息（Breath of Fire）附近元素傷害</li>
-</ul><p class="small">目的只係把 Grenade 過渡推得舒服；Lv21 會洗掉大部分。</p></div>
-<div class="card card-pad"><h3>Lv21+</h3><ul>
-<li>不死大祭司（Archon of Undeath）</li><li>Command Skill 冷卻恢復</li><li>召喚物傷害／Spirit 效率</li><li>新 Puppet Master 類 Command Skill 節點按路徑效率選取</li>
-</ul><p class="small">精確逐點仍建議打開原 Mobalytics Build Planner，因互動樹資料在公開文字頁沒有完整節點序列。</p></div>
-</div>
-</section>
-
-<section id="quests">
-<div class="section-title"><h2>Campaign 必做永久獎勵</h2><span class="small">優先 Spirit / Resist / Life</span></div>
-<div class="card card-pad" style="overflow:auto">
-<table class="table">
-<tr><th>章節</th><th>目標</th><th>永久收益</th><th>優先度</th></tr>
-<tr><td>Act 1</td><td>腐敗獸群的貝拉（Beira of the Rotten Pack）</td><td>+10% 冰冷抗性（Cold Resistance）</td><td>高</td></tr>
-<tr><td>Act 1</td><td>迷霧之王（The King in the Mists）</td><td>+30 Spirit</td><td>極高</td></tr>
-<tr><td>Act 1</td><td>燭光儀式（Candlemass, the Living Rite）</td><td>+20 最大生命（Maximum Life）</td><td>高</td></tr>
-<tr><td>Act 2</td><td>Garukhan 姊妹（Sisters of Garukhan）</td><td>+10% 閃電抗性（Lightning Resistance）</td><td>高</td></tr>
-<tr><td>Act 3</td><td>黑顎（Blackjaw, the Remnant）</td><td>+10% 火焰抗性（Fire Resistance）</td><td>高</td></tr>
-<tr><td>Act 3</td><td>沼澤女巫 Ignagduk（Ignagduk, the Bog Witch）</td><td>+30 Spirit</td><td>極高</td></tr>
-<tr><td>Act 4</td><td>部族醫藥（Tribal Medicine）</td><td>30% increased Armour, Evasion and Energy Shield</td><td>高</td></tr>
-<tr><td>Interlude</td><td>熔火神殿（Molten Shrine）</td><td>5% increased Maximum Life</td><td>高</td></tr>
-<tr><td>Interlude</td><td>萊薩拉（Lythara, the Wayward Spear）</td><td>+40 Spirit</td><td>極高</td></tr>
-</table>
-</div>
-</section>
-
-<section id="spectre">
-<div class="section-title"><h2>幽魂（Spectre）升級路線</h2><span class="small">吸收 ds_lily 的強項</span></div>
-<div class="grid2">
-<div class="card card-pad"><h3>Lv22：邪教弓手（Cultist Archer）</h3>
-<p>Freythorn 可取得。作為最早期 Bind Spectre 過渡，用 Chaos Arrow / 類 Toxic Rain 攻擊補清怪。</p></div>
-<div class="card card-pad"><h3>Act 3：瓦爾守衛（Vaal Guard）</h3>
-<p>Utzaal 換入，使用 Grenade 類技能，通常比前一隻過渡幽魂更適合中期。</p></div>
-<div class="card card-pad"><h3>Interlude：充能狂熱者（Powered Zealot）</h3>
-<p>先跑第 3 個 Interlude，在 Etched Ravine 尋找。目標係會施放火花（Spark）的版本。</p></div>
-<div class="card card-pad"><h3>如何確認是 Spark 版本</h3>
-<p><b>Spirit Cost = 55</b>，並實際觀察它有沒有 cast Spark。Guide 明確提醒：Info 頁不會直接標示。</p></div>
-</div>
-</section>
-
-<section id="boss">
-<div class="section-title"><h2>Boss Rotation</h2><span class="small">少按錯一次，比多 5% 面板更重要</span></div>
-<div class="card card-pad">
-<h3>Lv21–30</h3>
-<div class="rotation">撲躍（Pounce） → 死亡標記（Mark for Death） → 痛苦奉獻（Pain Offering） → 凱拉莉的殘暴（Kelari's Brutality） → 凱拉莉的欺詐（Kelari's Deception）連發 → 冷卻時骨暴（Bonestorm）</div>
-<h3 style="margin-top:20px">Lv36+</h3>
-<div class="rotation">Pounce → Pain Offering → Kelari's Brutality → 魯贊的陷阱（Ruzhan's Trap） → Kelari's Deception 連發 → 冷卻空窗 Bonestorm / Spectre</div>
-<p class="small">0.5.5 的凱拉莉的欺詐（Kelari's Deception）後續連續施放增傷有 300% more 上限；所以仍要重視連續施放，但不再無限疊高。</p>
-</div>
-</section>
-
-<section id="check">
-<div class="section-title"><h2>League Start Checklist</h2><span class="small">勾選狀態儲存在你的瀏覽器</span></div>
-<div class="card card-pad checklist" id="checks">
-<label><input type="checkbox"> Act 1 開始用 <code>"minion skills|movement"</code> 搜 Vendor</label>
-<label><input type="checkbox"> 找到可用緊繃弩（Tense Crossbow）</label>
-<label><input type="checkbox"> Lv14+ 已換毒氣手榴彈（Gas Grenade）</label>
-<label><input type="checkbox"> Lv21 前儲夠 7,000 Gold</label>
-<label><input type="checkbox"> 留到 +Minion Helmet / Sceptre / Amulet</label>
-<label><input type="checkbox"> 第一次昇華完成瓦拉什塔門徒（Disciple of Varashta）</label>
-<label><input type="checkbox"> Lv22 取得邪教弓手（Cultist Archer）幽魂</label>
-<label><input type="checkbox"> Act 3 取得 +30 Spirit</label>
-<label><input type="checkbox"> Act 3 換瓦爾守衛（Vaal Guard）</label>
-<label><input type="checkbox"> Lv36 起加入集結（Muster）思路</label>
-<label><input type="checkbox"> Lv40 已重新整理新增 Djinn 插槽</label>
-<label><input type="checkbox"> Interlude 優先取得 55 Spirit + Spark 的 Powered Zealot</label>
-<label><input type="checkbox"> Lythara +40 Spirit 已完成</label>
-<label><input type="checkbox"> Lv65 檢查新增 Djinn 插槽並準備 Endgame</label>
-</div>
-</section>
-
-<section>
-<div class="section-title"><h2>資料來源</h2><span class="small">本頁為整理／比較，不是原作者內容鏡像</span></div>
-<div class="card card-pad">
+<h3>1.2 誓約之人（Oathsworn）</h3>
+<p>進入榮譽之誓狀態時，獲得一個隨機非傷害型神殿（Shrine）增益，持續 <strong>20 秒</strong>。</p>
+<h3>1.3 領導十字軍（Lead the Crusade）</h3>
+<p>需要榮耀（Glory）的技能，每 2 秒產生 3 點榮耀。以下兩項選擇其一：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>效果</th>
+<th>選項 1</th>
+<th>選項 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存在範圍內有單一稀有或傳奇敵人</td>
+<td>15% 更多傷害</td>
+<td>15% 更少承受傷害</td>
+</tr>
+<tr>
+<td>被包圍（Surrounded）</td>
+<td>15% 更少承受傷害</td>
+<td>15% 更多傷害</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.4 榮耀登場（Glorious Entrance）</h3>
+<p>獲得技能：解放者戰車（Liberator's Chariot）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型</td>
+<td>旗幟（Banner）</td>
+</tr>
+<tr>
+<td>標籤</td>
+<td>攻擊、近戰、範圍、物理、持續時間、引導、位移、條件</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>15／64</td>
+</tr>
+<tr>
+<td>魔力消耗</td>
+<td>每秒 7.2</td>
+</tr>
+<tr>
+<td>額外攻擊時間</td>
+<td>+0.10 秒</td>
+</tr>
+<tr>
+<td>攻擊傷害</td>
+<td>558%</td>
+</tr>
+</tbody>
+</table></div>
+<p>透過攻擊敵人累積榮耀，達最大榮耀時可以引導並乘戰車衝入戰場，造成大量暈眩累積，推開敵人，在撞上無法推開的障礙物時爆炸。引導期間提供旗幟光環，衝鋒結束時放置旗幟。</p>
 <ul>
-<li><a href="https://mobalytics.gg/poe-2/profile/blazeworkstv/builds/0-5-ssf-minion2win-varashta-campaign-build-guide">BlazeworksTV — [0.5.5] SSF Sand & Fire Djinn Varashta</a></li>
-<li><a href="https://mobalytics.gg/poe-2/builds/djinn-sorceress-leveling">ds_lily — [0.5.5] Djinn Sorceress Leveling Guide</a></li>
-<li><a href="https://www.poe2wiki.net/">PoE2 Wiki</a></li>
-<li><a href="https://poe2db.tw/tw/">PoE2DB 繁中</a></li>
+<li>從傳奇怪物產生的榮耀有 50% 更少；需要 100 榮耀才能使用。</li>
+<li>攻擊擊中時產生等同怪物力量（Monster Power）100% 的榮耀。</li>
+<li>400% 更多暈眩累積。</li>
+<li>衝鋒速度受移動速度而非攻擊速度詞綴影響；衝鋒時增加 30% 移動速度。</li>
+<li>衝鋒期間觸發戰旗（Standards），其冷卻恢復率增加 100%。</li>
 </ul>
-<p class="small">更新基準：2026-09-05。遊戲仍會改版；如果 Patch Notes 改動技能、Ascendancy 或 Spectre，請先以遊戲現版資料為準。</p>
-</div>
-</section>
-</main>
-
-<footer><div class="wrap">
-PoE2 Varashta Leveling Companion · GitHub Pages ready · 本網站為玩家整理工具，與 Grinding Gear Games / Mobalytics 無關。
-</div></footer>
-
-<script>
-const checks=[...document.querySelectorAll('#checks input')];
-checks.forEach((c,i)=>{
-  c.checked=localStorage.getItem('poe2-varashta-check-'+i)==='1';
-  c.addEventListener('change',()=>localStorage.setItem('poe2-varashta-check-'+i,c.checked?'1':'0'));
-});
-</script>
-</body></html>
+<h3>1.5 正義堡壘（Righteous Bastion）</h3>
+<p>格擋時獲得等同格擋傷害 <strong>25%</strong> 的守護（Guard），持續 4 秒。</p>
+<h3>1.6 尊貴導師（Esteemed Mentor）</h3>
+<p>獲得技能：召喚侍從（Summon Squire）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>召喚物；同伴、持續、元技能</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>15／64</td>
+</tr>
+</tbody>
+</table></div>
+<p>召喚一名能復活的同伴（Companion），可以在技能面板為其配置裝備，並使用插槽中的技能。</p>
+<ul>
+<li>侍從等級比你低 1 級，擁有 +90 全能力值。</li>
+<li>每顆插入的寶石依照其所需能力值，給予對應能力值 +25；單一能力值需求的寶石加成翻倍。</li>
+<li>只能使用非護符類近戰武術武器（Non-Talisman Melee Martial Weapons）。</li>
+<li>只能使用近戰攻擊、戰吼及印記；無法使用裝備賦予的技能。</li>
+<li>過去 8 秒內每使用一種不同技能，造成 20% 更多傷害。</li>
+<li>承受 80% 更少傷害。</li>
+<li>最大生命的增加及減少改為套用至韌性（Toughness）。</li>
+<li>+30% 全元素抗性。</li>
+<li>品質：+(0–20) 全能力值。</li>
+</ul>
+<p>將一顆或多顆技能寶石插入此元技能寶石，插入的技能將被納入其效果。</p>
+<h3>1.7 戰旗領主（Bannerlord）</h3>
+<p>以下五種戰旗選擇其一，各技能等級 15、需求等級 64。</p>
+<h4>馬拉克斯戰旗（Maraketh Standard）</h4>
+<p>攻擊；增益、持續、觸發、範圍、持續時間。</p>
+<p>放置的旗幟定期產生旋風（Whirlwind），使範圍內敵人緩速及致盲（Blind）。進入或離開旋風會使旋風崩解、造成傷害、擊退敵人並強化附近友方。</p>
+<ul>
+<li>放置旗幟時產生 3 個旋風；其後每 2.2 秒產生一個。</li>
+<li>旗幟每秒為範圍內旋風增加一個階段。</li>
+<li>冷卻恢復率同時影響旋風生成及階段獲得頻率。</li>
+</ul>
+<h4>卡魯戰旗（Karui Standard）</h4>
+<p>攻擊；增益、持續、觸發、近戰、重擊、範圍、持續時間。</p>
+<p>旗幟定期使地面隆起土石突起（Earthen Protrusion）。在附近使用戰吼（Warcry）使其碎裂，重擊敵人並強化附近友方。</p>
+<ul>
+<li>放置旗幟時產生 3 個土石突起；其後每 1.4 秒產生一個。</li>
+<li>冷卻恢復率同時影響生成頻率。</li>
+</ul>
+<h4>瓦爾戰旗（Vaal Standard）</h4>
+<p>法術；增益、持續、觸發、範圍、物理、持續時間。</p>
+<p>旗幟定期產生血地（Blood Ground），對範圍內敵人造成持續傷害，並短暫強化進入範圍的友方。</p>
+<ul>
+<li>放置旗幟時產生 2 個血地區域；其後每 8 秒產生一個。</li>
+<li>冷卻恢復率同時影響生成頻率。</li>
+</ul>
+<h4>艾茲麥戰旗（Ezomyte Standard）</h4>
+<p>增益；持續、範圍、光環、元技能。</p>
+<ul>
+<li>旗幟光環同時對範圍內敵人施加插入的詛咒（Curse）技能。</li>
+<li>被輔助詛咒有 20% 更少效果幅度（Magnitude）。</li>
+<li>品質：被輔助詛咒有 (0–5)% 更多效果幅度。</li>
+</ul>
+<h4>卡爾葛戰旗（Kalguuran Standard）</h4>
+<p>攻擊；增益、持續、觸發、範圍、閃電、持續時間、危險物。</p>
+<p>旗幟定期刻下符文印記（Runemark），敵人接近時爆炸，造成不以武器傷害為基礎的攻擊傷害，施加觸電（Electrocution）累積並強化附近友方。</p>
+<ul>
+<li>放置旗幟時產生 6 個符文印記；其後每 0.75 秒產生一個。</li>
+<li>冷卻恢復率同時影響生成頻率。</li>
+</ul>
+<p>戰旗的元技能插槽說明：插入的技能會被納入元技能的效果。</p>
+</section><section class="chapter" id="set-1-2" data-set="1"><h2>二、新昇華：刺客（Assassin）</h2><p>暗影刺客（Shadow）新昇華。</p>
+<h3>2.1 死神之觸（Reaper's Touch）</h3>
+<ul>
+<li>擊殺稀有或傳奇敵人時，每點怪物力量獲得 1 層死神之觸。</li>
+<li>對傳奇敵人造成 15% 更多傷害。</li>
+</ul>
+<p><strong>死神之觸機制：</strong> 最多 100 層。擊中普通或魔法敵人時，若可以，消耗 1 層，使該次擊中獲得撲殺（Culling Strike）及無限撲殺門檻。連續 10 秒未獲得任何層數則失去所有層數。</p>
+<h3>2.2 靈魂收集者（Soul Collector）</h3>
+<p>每擊殺一隻敵人，依怪物力量每點獲得 1 點連殺（Killstreak）。在同一區域擊殺越多怪物越強。里程碑獎勵在區域內永久生效；連續 8 秒沒有擊殺，連殺數值重設至最高已達成里程碑。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">連殺</th>
+<th>解鎖效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">25</td>
+<td>15% 更多閃避值及能量護盾</td>
+</tr>
+<tr>
+<td style="text-align:right">60</td>
+<td>獲得 20 層死神之觸，每區域限一次</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td>先發打擊（Opening Blow）時獲得 5 點生命</td>
+</tr>
+<tr>
+<td style="text-align:right">150</td>
+<td>存在範圍內敵人受到纏魂（Haunted）</td>
+</tr>
+<tr>
+<td style="text-align:right">250</td>
+<td>增加 8% 技能速度</td>
+</tr>
+<tr>
+<td style="text-align:right">400</td>
+<td>擊殺時威嚇（Intimidate）存在範圍內敵人</td>
+</tr>
+<tr>
+<td style="text-align:right">600</td>
+<td>每秒增加 5% 暴擊率，最多增加 40%，暴擊時重設</td>
+</tr>
+<tr>
+<td style="text-align:right">800</td>
+<td>增加 50% 先發打擊門檻</td>
+</tr>
+<tr>
+<td style="text-align:right">1000</td>
+<td>對傳奇敵人具有撲殺，並增加 100% 撲殺門檻</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 致命毒液（Lethal Venom）</h3>
+<ul>
+<li>你施加的中毒（Poison）造成傷害的速度加快 30%。</li>
+<li>無法對已有非壞死毒素的目標再施加非壞死毒素。</li>
+<li>非壞死毒素結束後有 20% 機率重新施加為壞死毒素（Necrotic Poison），持續 20 秒，持續時間無法調整。</li>
+</ul>
+<p><strong>壞死毒素機制：</strong> 與普通中毒運作相同，但不計入可同時存在的中毒上限，可任意疊加並與普通中毒共存；無法擴散（Spread）。同一目標只可受到一個來自毒氣雲的壞死毒素影響。</p>
+<h3>2.4 普羅斯佩羅之刃（Prospero's Blade）</h3>
+<ul>
+<li>解鎖靈魂契約（Soul Contracts）。</li>
+<li>擊殺傳奇 Boss 掉落普羅斯佩羅的硬幣（Prospero's Coins）。</li>
+<li>最多裝備 2 枚硬幣。</li>
+</ul>
+<h3>2.5 夜幕（Veil of Night）及無蹤幻影（Elusive Shade）</h3>
+<ul>
+<li>夜幕：獲得遁入暗影（Into the Shadows）；被偏斜（Deflect）的擊中不會解除潛行（Stealth）。</li>
+<li>無蹤幻影：獲得遁入暗影；潛行時偏斜所有擊中。</li>
+</ul>
+<p><strong>遁入暗影（Into the Shadows）</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>法術；觸發、範圍、持續時間</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>18／78</td>
+</tr>
+<tr>
+<td>冷卻時間</td>
+<td>8 秒</td>
+</tr>
+<tr>
+<td>施法時間</td>
+<td>瞬發</td>
+</tr>
+</tbody>
+</table></div>
+<p>被擊中時自動觸發，進入潛行、創造暗影分身（Shade），削弱附近敵人感知能力，如同致盲般降低其偵測能力。</p>
+<ul>
+<li>進入潛行後 2 秒內無法被偵測。</li>
+<li>分身最大生命 1,433。</li>
+<li>削弱 10 米內敵人感知能力，持續 4 秒。</li>
+<li>品質：增加 (0–20)% 冷卻恢復率。</li>
+</ul>
+<h3>2.6 第一滴血（First Blood）</h3>
+<p>獲得鮮血獵手（Bloodstalker）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>法術；攻擊、觸發、投射物、範圍、持續時間</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>18／78</td>
+</tr>
+<tr>
+<td>魔力／冷卻／施法時間</td>
+<td>80／9 秒／0.60 秒</td>
+</tr>
+<tr>
+<td>武器需求</td>
+<td>任何武術武器或空手</td>
+</tr>
+</tbody>
+</table></div>
+<p>選定獵物，進入潛行並創造暗影分身。隨機選擇附近一名敵人作獵物（Prey），其他附近敵人受到死亡之觸（Deathtouched），降低偵測範圍。擊殺獵物恢復生命並觸發染血匕首，在受到死亡之觸的敵人間連鎖。可以在使用其他技能時使用以中斷它們。</p>
+<ul>
+<li>分身最大生命 1,433；死亡之觸範圍 10 米。</li>
+<li>潛行時增加 10% 移動速度。</li>
+<li>獵物標記持續 8 秒。</li>
+<li>擊殺獵物恢復 15% 最大生命。</li>
+<li>若技能沒有剩餘使用次數且不在潛行，擊殺敵人重設冷卻。</li>
+<li>品質：增加 (0–20)% 冷卻恢復率。</li>
+</ul>
+<h3>2.7 死亡印記（Marked for Death）</h3>
+<p>獲得刺客印記（Assassin's Mark）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>印記；持續時間</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>18／78</td>
+</tr>
+<tr>
+<td>魔力／冷卻／使用時間</td>
+<td>59／1 秒／0.50 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>標記一個目標使其更容易定身（Immobilised）。使目標定身會啟動並消耗印記，施加强效暴擊弱點（Critical Weakness）。</p>
+<ul>
+<li>最多標記 1 個目標。</li>
+<li>擊中被標記目標增加 34% 定身累積。</li>
+<li>目標已達對應減益的預備狀態（Primed）時，擊中使其冰凍、觸電、暈眩或釘身（Pin）。</li>
+<li>啟動時施加 10 層暴擊弱點，效果幅度增加 42%。</li>
+<li>印記持續 4 秒。</li>
+<li>品質：擊中被標記目標額外增加 (0–20)% 定身累積。</li>
+</ul>
+<h3>2.8 黑暗命運（Dark Fortune）</h3>
+<ul>
+<li>每秒再生 3 點黑暗（Darkness）。</li>
+<li>你創造的黑暗殘跡（Darkness Remnants）同時給予 5 層暗影斗篷（Shadowcloak）。</li>
+</ul>
+<p><strong>黑暗：</strong> 伏擊攻擊（Ambushing Attacks）消耗所有黑暗，每點提供 2% 更多傷害。預設最大黑暗 30，長時間未獲得才衰減；黑暗與盛怒（Rage）共用可容納空間，若不足則失去另一種資源。</p>
+<p><strong>暗影斗篷：</strong> 可疊加、無限持續時間；每層使擊中物理傷害在減免前降低 1 點，每減免 1 點即失去 1 層。</p>
+</section><section class="chapter" id="set-1-3" data-set="1"><h2>三、新昇華：潛入者（Infiltrator）</h2><p>暗影刺客（Shadow）新昇華。</p>
+<h3>3.1 竊取視野（Stolen Sight）</h3>
+<ul>
+<li>被你致盲的敵人減少 30% 暴擊率。</li>
+<li>存在範圍有被致盲敵人時獲得竊取視野。</li>
+<li>增益：20% 更多命中值、20% 更多閃避值、增加 30% 暴擊率。</li>
+<li>影響你施加致盲幅度的詞綴也套用至此增益。</li>
+</ul>
+<h3>3.2 完美犯罪（Perfect Crime）</h3>
+<p>獲得替罪羊（Scapegoat）；20% 擊中傷害優先由最近的暗影分身生命承受。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>增益；持續、觸發、持續時間</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>18／78</td>
+</tr>
+<tr>
+<td>冷卻時間</td>
+<td>3 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>啟用時，被擊中觸發技能並在附近創造分身。分身最大生命 1,433；品質使分身增加 (0–20)% 最大生命。</p>
+<h3>3.3 不留痕跡（Leave No Trace）</h3>
+<p>非持續型的範圍火焰技能具有引爆器（Detonator）效果；被引爆器引爆的技能造成 20% 更多傷害。</p>
+<h3>3.4 專業策劃（Expert Planning）</h3>
+<p>增加 30% 冷卻恢復率；非瞬發技能 +1 冷卻使用次數。</p>
+<h3>3.5 目標：馬雷葛蘿的工坊（Target: Maligaro's Workshop）</h3>
+<p>偷走黑色毒液（Black Venom），獲得：</p>
+<ul>
+<li>施加的穿刺（Impale）改為幽影穿刺（Spectral Impale）。</li>
+<li>提取穿刺時造成的混沌範圍傷害會施加神經毒素（Neurotoxin）。</li>
+</ul>
+<p><strong>幽影穿刺：</strong> 與普通穿刺相同，但提取時附加混沌而非物理傷害，並爆炸，對目標及 1.5 米內其他目標造成等同儲存傷害 60% 的不可額外縮放混沌傷害。</p>
+<p><strong>神經毒素：</strong> 部分效果使擊中的混沌傷害施加神經毒素。累積至 100% 時使怪物定身 5 秒，不能移動或執行動作。玩家改為 70% 移動速度緩速並不能執行動作 3 秒。期間目標增加 20% 承受混沌傷害。</p>
+<ul>
+<li>每造成目標異常狀態門檻 5% 的混沌傷害，施加 1% 基礎神經毒素。</li>
+<li>多次擊中可累積；8 秒無新增則全部清除。</li>
+<li>已定身時累積至 100%，保留至解除定身後再獲得更多神經毒素。</li>
+<li>效果結束後免疫神經毒素 12 秒。</li>
+</ul>
+<h3>3.6 目標：帝王迷宮（Target: The Lord's Labyrinth）</h3>
+<p>危險物（Hazard）引爆時觸發飛鏢陷阱（Dart Traps）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>攻擊；觸發、投射物、危險物</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>18／78</td>
+</tr>
+<tr>
+<td>冷卻／次數</td>
+<td>0.40 秒／5 次</td>
+</tr>
+<tr>
+<td>攻擊傷害</td>
+<td>120%</td>
+</tr>
+</tbody>
+</table></div>
+<p>危險物啟動時觸發，以十字形發射飛鏢。擊中施加中毒及癱瘓（Maim），以環形發射 4 個投射物。品質：增加 (0–20)% 癱瘓效果。</p>
+<h3>3.7 目標：卡迪根的鍛造廠（Target: Cadigan's Forge）</h3>
+<ul>
+<li>身體護甲每 5 點護甲及閃避值，+1 最大符文結界（Runic Ward）。</li>
+<li>身體護甲每 5 點能量護盾，+2 最大符文結界。</li>
+<li>所選技能增加 100% 符文結界消耗效率，無須保留。</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>獲得技能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>地脈（Leylines）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>卡爾葛殘跡（Remnants of Kalguur）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>傳導符文（Conductive Runes）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>往昔碎片（Fragments of the Past）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.8 世紀大劫案（The Grand Heist）</h3>
+<p>三選一：馬雷葛蘿的完美（Maligaro's Perfection）、伊澤洛的原型機（Izaro's Prototype）、卡迪根的傑作（Cadigan's Masterwork）。</p>
+<h4>選項 1 — 馬雷葛蘿的完美（Maligaro's Perfection）</h4>
+<p>賦予 Lv.1 馬雷葛蘿的提取（Maligaro's Extraction）；擊中額外提取 1 層穿刺（固定詞綴）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>攻擊；投射物、範圍、物理、引導</td>
+</tr>
+<tr>
+<td>等級</td>
+<td>1</td>
+</tr>
+<tr>
+<td>魔力消耗</td>
+<td>每秒 4.7</td>
+</tr>
+<tr>
+<td>攻速／攻擊傷害</td>
+<td>基礎 130%／10%</td>
+</tr>
+<tr>
+<td>武器</td>
+<td>任何武術武器</td>
+</tr>
+</tbody>
+</table></div>
+<p>引導時從前方目標撕扯穿刺碎片，結束引導時發射。</p>
+<ul>
+<li>每個攻擊時間最多擊中 4 個目標；若未擊中則從屍體提取。</li>
+<li>無法施加穿刺。</li>
+<li>攻擊速度詞綴同時影響消耗。</li>
+<li>提取範圍 6 米；每次使用最多提取 50 層穿刺。</li>
+<li>品質：每個攻擊時間額外擊中最多 (0–2) 個目標。</li>
+</ul>
+<h4>選項 2 — 伊澤洛的原型機（Izaro's Prototype）</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>類型及標籤</td>
+<td>圖騰；範圍、持續時間、新星</td>
+</tr>
+<tr>
+<td>技能等級／需求等級</td>
+<td>18／78</td>
+</tr>
+<tr>
+<td>魔力消耗</td>
+<td>78</td>
+</tr>
+</tbody>
+</table></div>
+<p>召喚圖騰使危險物停滯，防止敵人觸發。圖騰定期釋放脈衝，引爆並重新啟動（Rearm）危險物。</p>
+<ul>
+<li>持續 10 秒；上限 1 個。</li>
+<li>圖騰 +55% 全元素抗性、+25% 混沌抗性。</li>
+<li>脈衝範圍 4 米，每 2 秒一次。</li>
+<li>冷卻恢復率影響脈衝頻率。</li>
+<li>品質：+(0–2) 秒圖騰持續時間。</li>
+</ul>
+<h4>選項 3 — 卡迪根的傑作（Cadigan's Masterwork）</h4>
+<p>增益；持續；技能等級 18，需求 78。傑作級維里西姆哨兵（Masterwork Verisium Sentry）提供隨機符文詞綴（Runic Modifiers），每次切換區域隨機改變。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">詞綴數量</th>
+<th style="text-align:right">機率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">52%</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">35%</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">13%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>圖片背景文字（Flavour Text）</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>昇華／天賦</th>
+<th>背景文字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knight</td>
+<td>你將伸張這個殘酷世界未曾給予你的正義。</td>
+</tr>
+<tr>
+<td>Assassin</td>
+<td>無聲兄弟會教會了你殺人的藝術。普羅斯佩羅將收取你所欠下的靈魂。</td>
+</tr>
+<tr>
+<td>Reaper's Touch</td>
+<td>值得獵殺的目標支配著弱者。斬斷根源，看著整個戰場一同枯萎。</td>
+</tr>
+<tr>
+<td>Soul Collector</td>
+<td>驅使你的已不再是債務。對死亡的渴望如今推動著你，滋養內心某種黑暗的衝動……</td>
+</tr>
+<tr>
+<td>Lethal Venom</td>
+<td>毒蛇只需出擊一次。</td>
+</tr>
+<tr>
+<td>Prospero's Blade</td>
+<td>當我瀕臨死亡，我伸手抓住硬幣。普羅斯佩羅的交易將我的生命與他的意志綁在一起，而這是有代價的。</td>
+</tr>
+<tr>
+<td>Veil of Night</td>
+<td>我將隱匿於夜幕之中。</td>
+</tr>
+<tr>
+<td>Elusive Shade</td>
+<td>我不過是一道暗影，短暫而飄忽。</td>
+</tr>
+<tr>
+<td>First Blood</td>
+<td>普羅斯佩羅作出了選擇。他們的鮮血必須流下，我又怎能違抗他的意願？</td>
+</tr>
+<tr>
+<td>Marked for Death</td>
+<td>印記烙印在你的靈魂之上。一旦被標記，便再無逃脫的希望。</td>
+</tr>
+<tr>
+<td>Dark Fortune</td>
+<td>普羅斯佩羅，借我你的力量，我將以靈魂填滿你的冥界。</td>
+</tr>
+<tr>
+<td>Infiltrator</td>
+<td>瓦爾克拉斯藏有許多秘密，正等待被竊取。</td>
+</tr>
+<tr>
+<td>Stolen Sight</td>
+<td>他們無法抓住看不見的東西。</td>
+</tr>
+<tr>
+<td>Perfect Crime</td>
+<td>當罪責降臨，讓他們追逐暗影吧。</td>
+</tr>
+<tr>
+<td>Leave No Trace</td>
+<td>讓他們在灰燼中搜尋，他們不會找到任何答案。</td>
+</tr>
+<tr>
+<td>Expert Planning</td>
+<td>優秀的盜賊懂得隨機應變；偉大的盜賊從不需要這樣做。</td>
+</tr>
+<tr>
+<td>Target: Maligaro's Workshop</td>
+<td>審問官馬雷葛蘿是永恆帝國最具創新精神的奇術師之一。他的黑色毒液，即使劑量極少亦足以使人癱瘓。</td>
+</tr>
+<tr>
+<td>Target: The Lord's Labyrinth</td>
+<td>伊澤洛的帝王之心追求終極試煉。他那遍布陷阱的花園必定藏有許多被遺忘的高難度試煉工具。</td>
+</tr>
+<tr>
+<td>Target: Cadigan's Forge</td>
+<td>卡爾葛國王的私人鍛造廠由無數鐵鎚日夜運作。他們所創造的傳說甚至流傳至大海彼岸。</td>
+</tr>
+<tr>
+<td>The Grand Heist</td>
+<td>賭上你的性命，以換取終極獎賞。</td>
+</tr>
+<tr>
+<td>Maligaro's Perfection</td>
+<td>畸形的手臂，充滿痛苦的血肉，但它所掌握的力量值得這個代價。</td>
+</tr>
+</tbody>
+</table></div>
+<p>介面：Skills can be managed in the Skills Panel＝可在技能面板管理技能；Select one option to allocate＝選擇其中一個選項配置；Click to allocate＝點擊配置。</p>
+</section><section class="chapter" id="set-1-4" data-set="1"><h2>四、1.0.0 正式版更新公告（主要章節）</h2><h3>4.1 正式上線（Full Release）及完整六章劇情</h3>
+<p>搶先體驗聯盟（Early Access Leagues）停止建立新角色，原有角色及物品仍可存取，官方建議參與新征服者聯盟或標準聯盟。正式版加入第五及第六章，重返飽受災難的奧瑞亞（Oriath），終結暮光教團（Twilight Order）與巨獸（Beast）。</p>
+<ul>
+<li>兩章共 24 個區域、18 個傳奇 Boss、超過 20 種精英稀有遭遇戰（Champion Rare Encounters）。</li>
+<li>新增超過 120 種第五及第六章風格裝備底材。</li>
+<li>移除間章（Interludes），內容轉移至其他部分。</li>
+</ul>
+<h3>4.2 瓦爾克拉斯征服者（Conquerors of Wraeclast）</h3>
+<ul>
+<li>加入 Varric 與傭兵團，阻止古代血之領主（Blood Lord）甦醒；拯救盟友、找出防禦工事、部署及帶領軍隊。</li>
+<li>招募具不同優缺點的戰士，戰鬥中突入敵軍後方擊敗強敵。</li>
+<li>劇情區域有補給儲藏處，擊殺守衛取得補給後找 Varric 制訂作戰計劃；超過 70 個新地點可招募部隊及執行獨特任務。</li>
+<li>終局建立據點，三個派系各有不同堡壘與部隊。</li>
+<li>城堡寶庫含金幣、物品及新製作材料，可將不要的詞綴替換為隨機破裂詞綴（Fractured Modifiers），令其鎖定。</li>
+<li>即時終局系統：分配指揮官、部隊及換界石（Waystones），由部隊清圖、收集獎勵。</li>
+<li>完成終局劇情後可參與全球派系戰爭，超過 100 座城堡；奪取城堡獲得物品稀有度及特殊地圖等獎勵，己方城堡可作探索輿圖（Atlas）的出發點。</li>
+<li>完成 2、4、6、8 項挑戰取得 Lordsworn 護甲部件；每項挑戰提供征服者圖騰裝飾。</li>
+<li>提供標準、專家（Hardcore）、獨狼（SSF）及私人聯盟；專家死亡轉入對應非專家聯盟。</li>
+<li>新增 macOS（獨立客戶端及 Steam）及土耳其語支援。</li>
+</ul>
+<h3>4.3 新職業及技能</h3>
+<p><strong>決鬥者（Duelist）</strong> 在奧瑞亞競技場習劍，出身貧民窟，為復仇與正義而戰，依靠速度、精準及時機壓倒對手。新增騎士（Knight）及武器大師（Master at Arms），超過 20 種單手劍及 20 種雙手劍底材。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>新技能（暫譯）</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>秘法招架</td>
+<td>Arcane Parry</td>
+</tr>
+<tr>
+<td>刀刃導體</td>
+<td>Blade Conduit</td>
+</tr>
+<tr>
+<td>刀刃墜擊</td>
+<td>Blade Plunge</td>
+</tr>
+<tr>
+<td>染血之刃</td>
+<td>Bloodied Blade</td>
+</tr>
+<tr>
+<td>蓄力斬擊</td>
+<td>Charged Slash</td>
+</tr>
+<tr>
+<td>旋風斬</td>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>裂地斬</td>
+<td>Earthrend</td>
+</tr>
+<tr>
+<td>回響打擊</td>
+<td>Echoing Strikes</td>
+</tr>
+<tr>
+<td>交鋒</td>
+<td>Engage</td>
+</tr>
+<tr>
+<td>剖擊</td>
+<td>Eviscerate</td>
+</tr>
+<tr>
+<td>角鬥士之勇</td>
+<td>Gladiator's Prowess</td>
+</tr>
+<tr>
+<td>大出血</td>
+<td>Haemorrhage</td>
+</tr>
+<tr>
+<td>威嚇</td>
+<td>Intimidate</td>
+</tr>
+<tr>
+<td>穿孔</td>
+<td>Perforate</td>
+</tr>
+<tr>
+<td>鋼鐵之雨</td>
+<td>Rain of Steel</td>
+</tr>
+<tr>
+<td>撕裂衝刺</td>
+<td>Rending Dash</td>
+</tr>
+<tr>
+<td>沙塵侵蝕</td>
+<td>Sand Scour</td>
+</tr>
+<tr>
+<td>沙塵爆破</td>
+<td>Sandblast</td>
+</tr>
+<tr>
+<td>沸騰金屬</td>
+<td>Seething Metal</td>
+</tr>
+<tr>
+<td>切割之風</td>
+<td>Slicing Winds</td>
+</tr>
+<tr>
+<td>震懾</td>
+<td>Shock and Awe</td>
+</tr>
+<tr>
+<td>貫穿</td>
+<td>Skewer</td>
+</tr>
+<tr>
+<td>世界斬裂者</td>
+<td>Worldcutter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>暗影刺客（Shadow）</strong> 使用匕首、陷阱與暗影分身，是 Perandus 家族後裔，曾靠父親財富保命，現欠黑暗之神 Prospero 債務。新增刺客（Assassin）、潛入者（Infiltrator），超過 20 種匕首及 20 種陷阱底材。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>新技能（暫譯）</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>夜之刃</td>
+<td>Blade of Night</td>
+</tr>
+<tr>
+<td>刀刃漩渦</td>
+<td>Blade Vortex</td>
+</tr>
+<tr>
+<td>黑暗斗篷</td>
+<td>Cloak of Darkness</td>
+</tr>
+<tr>
+<td>集束陷阱</td>
+<td>Cluster Trap</td>
+</tr>
+<tr>
+<td>眼鏡蛇鞭擊</td>
+<td>Cobra Lash</td>
+</tr>
+<tr>
+<td>震盪陷阱</td>
+<td>Concussive Trap</td>
+</tr>
+<tr>
+<td>應變計劃</td>
+<td>Contingency Plan</td>
+</tr>
+<tr>
+<td>引爆</td>
+<td>Detonate</td>
+</tr>
+<tr>
+<td>欺瞞</td>
+<td>Duplicity</td>
+</tr>
+<tr>
+<td>蝕</td>
+<td>Eclipse</td>
+</tr>
+<tr>
+<td>觸電陷阱</td>
+<td>Electrocution Trap</td>
+</tr>
+<tr>
+<td>虛空匕首</td>
+<td>Ethereal Knives</td>
+</tr>
+<tr>
+<td>火焰陷阱</td>
+<td>Fire Trap</td>
+</tr>
+<tr>
+<td>冰凍陷阱</td>
+<td>Freezing Trap</td>
+</tr>
+<tr>
+<td>殘酷交易</td>
+<td>Grim Bargain</td>
+</tr>
+<tr>
+<td>鋸齒利刃</td>
+<td>Jagged Edge</td>
+</tr>
+<tr>
+<td>夢魘</td>
+<td>Nightmare</td>
+</tr>
+<tr>
+<td>虛無陷阱</td>
+<td>Null Trap</td>
+</tr>
+<tr>
+<td>瘟疫齊射</td>
+<td>Pestilent Volley</td>
+</tr>
+<tr>
+<td>廢料收集者</td>
+<td>Scrap Collector</td>
+</tr>
+<tr>
+<td>暗影突襲</td>
+<td>Shadow Assault</td>
+</tr>
+<tr>
+<td>暗影提取</td>
+<td>Shadow Extraction</td>
+</tr>
+<tr>
+<td>暗幕</td>
+<td>Shroud</td>
+</tr>
+<tr>
+<td>毒蛇之咬</td>
+<td>Viper's Bite</td>
+</tr>
+<tr>
+<td>毒蛇打擊</td>
+<td>Viper Strike</td>
+</tr>
+<tr>
+<td>編織者陷阱</td>
+<td>Weaver's Trap</td>
+</tr>
+<tr>
+<td>迴旋之刃</td>
+<td>Whirling Blades</td>
+</tr>
+<tr>
+<td>受詛咒者的低語</td>
+<td>Whispers of the Damned</td>
+</tr>
+</tbody>
+</table></div>
+<p>其他技能：錘類熔火鍛造（Molten Forge）、長矛鮮血狂怒（Blood Rage）、女術士持續技能索勒萊之靈（Spirits of Solerai）、秘術靈魂提取（Soul Extraction）。</p>
+</section><section class="chapter" id="set-1-5" data-set="1"><h2>五、玩家核心機制（Player Changes）</h2><h3>5.1 腐化之血（Corrupted Blood）重製</h3>
+<p>腐化之血現在是受到傷害時額外失去生命的減益。</p>
+<ul>
+<li>預設上限為玩家或怪物最大生命 50%。</li>
+<li>受到傷害而失去生命時，移除相應腐化之血，使該部分生命損失翻倍；超出可移除的部分不翻倍。</li>
+<li>超出最大生命所需的生命恢復可安全移除腐化之血。</li>
+<li>施加腐化之血的擊中不能同時移除腐化之血。</li>
+</ul>
+<h3>5.2 衰敗（Decay）</h3>
+<p>部分混沌技能，例如瘟疫（Contagion）、靈魂吸取（Essence Drain）、褻瀆儀式（Profane Ritual）可施加衰敗；靈魂提取（Soul Extraction）等互動技能可移除衰敗。</p>
+<h3>5.3 先發打擊（Opening Blow）</h3>
+<p>擊中前敵人生命達以下門檻，即視為先發打擊，改善組隊及同伴共同戰鬥時原本滿血條件的體驗。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>敵人</th>
+<th style="text-align:right">生命門檻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通</td>
+<td style="text-align:right">65%</td>
+</tr>
+<tr>
+<td>魔法</td>
+<td style="text-align:right">80%</td>
+</tr>
+<tr>
+<td>稀有</td>
+<td style="text-align:right">90%</td>
+</tr>
+<tr>
+<td>傳奇</td>
+<td style="text-align:right">95%</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如 Marohi Erqi 先發打擊造成重度暈眩，取代滿血限定；毀滅打擊（Decimating Strike）先發打擊於擊中結算前移除 5–30% 生命。</p>
+<h3>5.4 異常狀態及其他機制</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>機制</th>
+<th>舊版</th>
+<th>1.0.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中毒（Poison）基礎持續時間</td>
+<td>2 秒</td>
+<td>4 秒</td>
+</tr>
+<tr>
+<td>流血（Bleeding）基礎 DPS／擊中前減免物傷</td>
+<td>15%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>怪物流血持續時間</td>
+<td>5 秒</td>
+<td>8 秒</td>
+</tr>
+<tr>
+<td>點燃（Ignite）持續時間</td>
+<td>4 秒</td>
+<td>5 秒</td>
+</tr>
+<tr>
+<td>指定點燃擴散間隔</td>
+<td>1 秒</td>
+<td>0.5 秒</td>
+</tr>
+<tr>
+<td>秘能波動（Arcane Surge）</td>
+<td>4 秒</td>
+<td>8 秒</td>
+</tr>
+<tr>
+<td>曝曬（Exposure）</td>
+<td>-20%</td>
+<td>-30%</td>
+</tr>
+<tr>
+<td>護符（Charm）插槽上限</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>破甲（Armour Break）持續時間</td>
+<td>12 秒</td>
+<td>15 秒</td>
+</tr>
+<tr>
+<td>完全破甲增加物理承傷</td>
+<td>20%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>碎甲（Sundered Armour）額外物理承傷</td>
+<td>20%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>穿刺（Impale）預設上限</td>
+<td>60</td>
+<td>20</td>
+</tr>
+<tr>
+<td>同伴（Companion）復活</td>
+<td>原文未列舊值</td>
+<td>15 秒</td>
+</tr>
+<tr>
+<td>非同伴召喚物復活</td>
+<td>7.5 秒</td>
+<td>7.5 秒</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>壞死毒素不受普通中毒數量上限限制；毒氣雲只施加一個，目標留在雲內時持續生效，不再反覆施加。</li>
+<li>怪物流血持續時間改動不影響玩家或召喚物。</li>
+<li>易變（Volatility）全部來源移除，相關輔助登入時刪除。</li>
+<li>穿刺更容易施加且有更多投資方向，預設上限下降；中毒目標提取穿刺時爆炸，在 1.5 米內造成等同儲存傷害的不可額外縮放物理次要傷害。</li>
+<li>能施加穿刺的擊中不能提取穿刺。</li>
+<li>Trial of the Sekhemas 中，結界承傷會造成榮譽損失。</li>
+</ul>
+<h3>5.5 暴擊弱點（Critical Weakness）</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>舊版</th>
+<th>新版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每層</td>
+<td>+1% 基礎暴擊率</td>
+<td>+1% 最終暴擊率</td>
+</tr>
+<tr>
+<td>基礎持續時間</td>
+<td>4 秒</td>
+<td>8 秒</td>
+</tr>
+<tr>
+<td>層數上限</td>
+<td>20</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>不再受到擊中的百分比暴擊率詞綴縮放。</p>
+<h3>5.6 冰凍及釘身消耗</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>怪物</th>
+<th style="text-align:right">預設消耗次數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通／魔法</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>稀有</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>傳奇</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>冰凍（Freeze）及釘身（Pin）可多次消耗才完全解除，完全解除前不會取得免疫；亦有增加消耗次數的方法。</p>
+<h3>5.7 藥劑（Flasks）、凋零（Withered）及崎嶇地面（Jagged Ground）</h3>
+<p>官方針對 Boss 戰藥劑充能不足、大量消耗後無法施技等問題，提升藥劑效力及充能維持，令其能與生命／魔力偷取比較。</p>
+<ul>
+<li>凋零每層增加 5% 承受的持續傷害，最多 10 層；原本增加 5% 承受混沌傷害。</li>
+<li>崎嶇地面基礎持續 4 秒，預設使敵人移動速度降低 40%。</li>
+<li>不死神使（Archon of Undeath）：25% 更多傷害僅適用不死召喚物；不死召喚物指令技能增加 100% 冷卻恢復率（原 200% 更多）；暫時召喚物數量上限 100% 更多不變。</li>
+</ul>
+<h3>5.8 靈體附身（Spirit Buffs）</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>靈體</th>
+<th>新版效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>貓頭鷹（Spirit of the Owl）</td>
+<td>增加 25% ES 充能率及 30% 傷害；20% 額外冰冷傷害；定期召喚冰凍／冰緩旋風。</td>
+</tr>
+<tr>
+<td>蛇（Spirit of the Serpent）</td>
+<td>20% 額外混沌傷害；增加 50% 中毒幅度及 30% 傷害；靈蛇以混沌傷害施毒。</td>
+</tr>
+<tr>
+<td>靈長類（Spirit of the Primate）</td>
+<td>增加 30% 召喚物傷害；+23% 混沌抗性、+3% 最大混沌抗性；定期召喚靈猿。</td>
+</tr>
+<tr>
+<td>熊（Spirit of the Bear）</td>
+<td>增加 30% 生命再生率、60% 暈眩門檻及累積；減少 8% 承傷；靈熊重擊有額外暈眩傷害。</td>
+</tr>
+<tr>
+<td>野豬（Spirit of the Boar）</td>
+<td>20% 額外物理傷害；增加 50% 流血幅度；減少 8% 承傷；靈豬爆炸並加劇流血。</td>
+</tr>
+<tr>
+<td>牛（Spirit of the Ox）</td>
+<td>減少 50% 身上減益緩速效果；增加 60% 元素異常門檻及護甲；減少 8% 承傷；靈牛群踐踏並粉碎。</td>
+</tr>
+<tr>
+<td>狼（Spirit of the Wolf）</td>
+<td>增加 10% 技能速度、5% 移速；擊中傷害 10% 用於破甲；靈狼癱瘓衝刺。</td>
+</tr>
+<tr>
+<td>鹿（Spirit of the Stag）</td>
+<td>+3% 全最大元素抗性；增加 10% 技能速度、5% 移速；20% 額外閃電傷害；靈鹿雷擊感電。</td>
+</tr>
+<tr>
+<td>貓（Spirit of the Cat）</td>
+<td>增加 60% 閃避、30% 暴擊率、10% 技能速度、5% 移速；靈貓群重創低血敵人。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5.9 其他玩家改動</h3>
+<ul>
+<li>調整劇情經驗值以減少角色等級落後；連擊（Combo）統一 6 秒後衰減。</li>
+<li>雙持同時擊中採雙武器平均攻速，交替技能採當前武器攻速；同時擊中為兩次獨立擊中；由武器擊中觸發的攻擊採該武器傷害，其他觸發攻擊交替武器。</li>
+<li>引導中斷需重新按鍵（招架除外）；轉身動畫更順暢。</li>
+<li>多數技能「敵人」改為「目標」，明確包括冰晶（Ice Crystals）、風暴之鐘（Tempest Bell）等玩家物件。</li>
+<li>玩家怪物力量類 Power 由 5 改為 1（不是 Strength）。</li>
+<li>危險物必須準備完成才觸發，持續時間僅準備完成後倒數；到期觸發不再忽略準備時間，重新啟動亦不重設持續時間。</li>
+<li>閒置召喚物不再自行走動；移除間章後取消原有 Qimah 七柱獎勵，避免 Alima's Disgrace 負面效果無法移除。</li>
+</ul>
+</section><section class="chapter" id="set-1-6" data-set="1"><h2>六、被動天賦樹（Passive Skill Tree Changes）</h2><p>現有角色免費重置天賦；完整數據及 JSON 於正式版推出前提供。珠寶插槽不再位於主要能力值路線，現共 63 個，分布核心天賦後方及連接處。用 <code>/reclaimjewels</code> 取回遺失珠寶。</p>
+<h3>6.1 新增被動天賦</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>類型</th>
+<th style="text-align:right">數量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>決鬥者</td>
+<td style="text-align:right">140</td>
+</tr>
+<tr>
+<td>暗影刺客</td>
+<td style="text-align:right">166</td>
+</tr>
+<tr>
+<td>女獵手</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td>地裂（Fissure）</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>碎片（Fragment）</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>圖騰</td>
+<td style="text-align:right">37</td>
+</tr>
+<tr>
+<td>物理法術及釘身</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td>魔力藥劑</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td>藥劑</td>
+<td style="text-align:right">35</td>
+</tr>
+<tr>
+<td>衰敗</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>回補速度</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>點燃速度及火傷</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>合計</td>
+<td style="text-align:right">522</td>
+</tr>
+</tbody>
+</table></div>
+<p>回補（Recoup）小型天賦由 3% 提升至 4%。</p>
+<h3>6.2 新增關鍵天賦（Keystone）</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>天賦（暫譯）</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>緊急救援（Emergency Aid）</td>
+<td>同伴低血時使用你的生命藥劑。</td>
+</tr>
+<tr>
+<td>特拉森巧思（Trarthan Ingenuity）</td>
+<td>任何主手武術武器可使用手榴彈；手榴彈需消耗 10 點魔力藥劑充能。</td>
+</tr>
+<tr>
+<td>秘法弓術（Arcane Archery）</td>
+<td>持弓可裝備法杖；減少 50% 法杖加成。</td>
+</tr>
+<tr>
+<td>凋零瓦解（Withering Disintegration）</td>
+<td>凋零同時增加混沌擊中承傷；你不能造成持續傷害。</td>
+</tr>
+<tr>
+<td>不屈意志（Indomitable Will）</td>
+<td>將一定比例最大 ES 加至暈眩／異常門檻的詞綴，改用最大魔力。</td>
+</tr>
+<tr>
+<td>擁抱黑夜（Embrace the Night）</td>
+<td>沒有精魂；Nightguard 基礎上限 100，每級 +10；承傷先保留 Nightguard 而非扣生命或 ES，保留 5 秒。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.3 重製關鍵天賦</h3>
+<ul>
+<li>苦痛靈曲（Pain Attunement）：低血被敵人擊中後 8 秒內 20% 更多傷害；對你的擊中有 50% 更多暴擊傷害加成。</li>
+<li>堅定之姿（Unwavering Stance）：免疫輕度暈眩；衝刺被擊中改為累積 35% 重度暈眩，而非直接重暈；衝刺加成減半。</li>
+<li>與死共舞（Dance with Death）：招架擊中重暈敵人，除非已有增益；招架重暈時每點敵人力量給予 2 秒增益；招架時受擊會重暈自身，除非過去 0.5 秒內開始招架；使用招架自身累積 20% 重度暈眩。</li>
+</ul>
+<h3>6.4 暴擊、球及異常狀態天賦</h3>
+<ul>
+<li>移除幾乎所有增加暴擊率來源，大多改成暴擊時條件傷害或暴擊傷害加成，避免容易滿暴。</li>
+<li>移除大部分最大耐力球、狂怒球、暴擊球來源；原 +2 改 +1；原 +1 改為提升其他附帶數值。</li>
+<li>移除天賦樹施加流血及中毒的來源（包括 Incision）、施加破甲、致盲、目眩（Daze）及穿刺的來源。</li>
+<li>重擊餘震（Aftershock）機率改為超越機率（Surpassing Chance），數值提升。</li>
+</ul>
+<h3>6.5 藥劑天賦</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>天賦</th>
+<th style="text-align:right">舊版小點</th>
+<th style="text-align:right">新版小點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>魔力藥劑恢復率</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">25%</td>
+</tr>
+<tr>
+<td>來自藥劑的生命恢復</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">20%</td>
+</tr>
+<tr>
+<td>每秒藥劑充能</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>原本藥劑效果期間生效的額外增益，改為固定時間，避免滿血滿魔後提早失去增益。</p>
+</section><section class="chapter" id="set-1-7" data-set="1"><h2>七、現有昇華（Ascendancy Changes）</h2><p>多選一天賦由環形改為列表，現有角色需重新選擇。</p>
+<h3>7.1 戰士（Warrior）</h3>
+<p><strong>戰爭使者（Warbringer）</strong></p>
+<ul>
+<li>Turtle Charm：承受被格擋擊中傷害 20%→15%。</li>
+<li>Wooden Wall：最近圖騰優先承受擊中傷害 20%→30%。</li>
+<li>Ancestral Jadecaster：釘身敵人增加 20% 物理承傷。</li>
+<li>Ancestral Jade Hulk：戰吼強化友方重擊有 25% 超越機率造成餘震。</li>
+<li>Ancestral Warhorn：強化友方打擊造成擴散傷害。</li>
+<li>Ancestral Spirit Turtle：光環內每 6 秒獲得 1 耐力球。</li>
+<li>格擋小點 6%→8%。</li>
+</ul>
+<p><strong>基塔弗工匠（Smith of Kitava）</strong></p>
+<ul>
+<li>Heat of the Forge：擊中時施放火焰法術（Fire Spell on Hit）插入技能 Lv.1–20 增加 20–400% 傷害；品質增加 (0–30)% 能量獲取（原 0–15%）。</li>
+<li>Living Weapon：召喚武器 50% 更多傷害。</li>
+</ul>
+<p><strong>泰坦（Titan）</strong>：Earthbreaker 自身使用重擊技能額外餘震超越機率 25%→35%。</p>
+<h3>7.2 傭兵（Mercenary）</h3>
+<p><strong>戰術家（Tactician）</strong>：Whoever Pays Best 可儲存兩倍最大榮耀；移除無旗幟數量限制（已成基本機制）。</p>
+<p><strong>獵巫人（Witch Hunter）</strong>：Obsessive Rituals 賦予 Sorcery Ward，吸收等同護甲及閃避值 30% 的元素傷害，最大上限 32,000→5,000。</p>
+<p><strong>寶石軍團士兵（Gemling Legionnaire）</strong>：Advanced Thaumaturgy 額外品質改動（20% 品質，以下為前次回答選列項目，不是全部）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>舊版</th>
+<th>新版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>閃電球（Ball Lightning）</td>
+<td>30% 更少投射物速度</td>
+<td>+10% 機率環形發射 8 個額外投射物</td>
+</tr>
+<tr>
+<td>暴擊時施放（Cast on Critical）</td>
+<td>增益增加 20% 暴擊率</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>充能長杖（Charged Staff）</td>
+<td>20% 機率不耗球</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>冰霜之牆（Frost Wall）</td>
+<td>增加 400% 冰晶生命</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>冬之眼（Eye of Winter）</td>
+<td>50% 投射物返回機率</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>閃電傳導（Lightning Conduit）</td>
+<td>+4 落雷</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>閃電傳送（Lightning Warp）</td>
+<td>40% 更多施法速度</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>迅速射擊（Rapid Shot）</td>
+<td>+30 最大熱量</td>
+<td>20% 更多攻速</td>
+</tr>
+<tr>
+<td>Lightning Rod</td>
+<td>20% 更多攻速</td>
+<td>+2 上限</td>
+</tr>
+<tr>
+<td>電球（Spark）</td>
+<td>+4 投射物</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>風暴之鐘（Tempest Bell）</td>
+<td>+10 次擊中後摧毀</td>
+<td>+5 次</td>
+</tr>
+<tr>
+<td>龍捲風（Tornado）</td>
+<td>+2 上限</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>幻影弓手（Mirage Archer）</td>
+<td>增加 40% 保留效用</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>風舞者（Wind Dancer）</td>
+<td>每階段 50% 更多傷害</td>
+<td>40%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.3 遊俠（Ranger）</h3>
+<p><strong>銳眼（Deadeye）</strong>：Gathering Winds 移除被擊中失去所有順風（Tailwind）的文字，實際機制不變。</p>
+<p><strong>追獵者（Pathfinder）</strong>：Running Assault 移動中施技速度懲罰 30% 更少→40% 更少；Sustainable Practices 50%→60% 閃避值同時提供元素傷害減免。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>新版改動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shattering Concoction</td>
+<td>附加攻擊傷害效用 70–185%→90–281%；暴擊率 11%→12%；增加 20% 冰凍持續時間；品質改為增加 30% 曝曬效果。</td>
+</tr>
+<tr>
+<td>Fulminating Concoction</td>
+<td>附加攻擊傷害效用 70–185%→90–281%；暴擊率 8%→9%；品質改為 30% 更多感電幅度。</td>
+</tr>
+<tr>
+<td>Explosive Concoction</td>
+<td>Lv.20 火傷 384–576→461–691；附加攻擊傷害效用 70–185%→100–408%。</td>
+</tr>
+<tr>
+<td>Explosive Concoction 小型藥劑</td>
+<td>附加攻擊傷害效用 50–145%→80–327%。</td>
+</tr>
+<tr>
+<td>Explosive Concoction 爆炸</td>
+<td>半徑 1.8→2 米；小型藥劑 1.2→1.4 米。</td>
+</tr>
+<tr>
+<td>Bleeding Concoction</td>
+<td>附加攻擊傷害效用 70–185%→70–218%。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.4 女獵手（Huntress）</h3>
+<p><strong>魂靈行者（Spirit Walker）</strong>：The Natural Order 馴服傳奇野獸調整。</p>
+<ul>
+<li>Ashar, the Sand Mother、Akthi, the Final Sting、Karash, The Dune Dweller：改為附加混沌傷害，取代穿刺。</li>
+<li>Chetza, the Feathered Plague、Scourge of the Skies：改為更多物理傷害，取代腐化之血。</li>
+<li>新增 The Vermin Lord、Siro, the Tortured Beast。</li>
+<li>Primal Bounty：強化技能投射物速度 30–68%→20–25%；新增 5–8% 額外冰傷；20% 品質投射物速度 30%→20%。</li>
+<li>配置 Mhacha's Gift 時，與奧爾羅斯的信念（Olroth's Conviction）互動改善，每根已耗貓頭鷹羽毛獨立追蹤剩餘強化次數。</li>
+<li>兩天賦更名 The Catha's Guidance、The Mórrigan's Balance。</li>
+</ul>
+<p><strong>祭祀者（Ritualist）</strong>：Corrupted Lifeforce 賦予沸血（Blood Boil）重製。每層在 1 秒內造成目標腐化之血數值 0.2–0.3% 物傷；死亡時爆裂，對附近敵人施加等同死亡目標最大生命 2% 的腐化之血。</p>
+<h3>7.5 女巫（Witch）</h3>
+<p><strong>血法師（Blood Mage）</strong></p>
+<ul>
+<li>新增 Dominion of Blood：支配（Dominate）短暫延遲後詛咒範圍目標，被擊殺怪物短時間受你控制。</li>
+<li>Blood Barbs 重製：賦予放血（Exsanguinate），錐形連鎖血液觸手造成物傷及腐化之血。</li>
+<li>Sanguine Tides 重製：需 Vitality Siphon，賦予血液儲存（Blood Reservoir），儲存一定比例偷取生命，使用時釋放並短時間傷害附近敵人。</li>
+<li>移除 Gore Spike。</li>
+</ul>
+<p><strong>獄火師（Infernalist）</strong></p>
+<ul>
+<li>Pyromantic Pact 重製：賦予同名技能、5% 額外火傷；非引導法術根據最大魔力消耗額外魔力，依目前魔力獲得額外火傷，高魔力時兩者翻倍。</li>
+<li>Loyal Hellhound：獄火犬不再視為同伴，新增衝向目標爆炸的指令技能。</li>
+<li>新增 Loyal Pack：額外召喚 2 獄火犬，需要 Loyal Hellhound。</li>
+<li>新增 Vassal of K'Tash：召喚可復活並施放插入法術的惡魔法師（Summon Demon Magus）。</li>
+<li>新增 Infernal Covenant，三選一：</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>契約</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covenant of Beidat</td>
+<td>持續消耗魔力，施放時犧牲所有不死召喚物獲得 Tribute of Beidat；範圍友方及自己更多法傷，擊殺回魔。</td>
+</tr>
+<tr>
+<td>Covenant of Ghorr</td>
+<td>持續消耗生命，定期生成施加凋零的腫脹蠅群；範圍內更多 DoT，擊殺回血。</td>
+</tr>
+<tr>
+<td>Covenant of K'Tash</td>
+<td>持續消耗 ES、中斷 ES 充能；範圍內更多召喚物傷害，擊殺回 ES；任意範圍內友方擊殺時，範圍內所有友方召喚物獲得靈魂。</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Beidat's Gaze、Hand、Will 各保留最大生命 25%→33%。</li>
+<li>Altered Flesh：20% 物傷轉混沌承受→15% 物傷轉火焰承受。</li>
+<li>移除 Bringer of Flame、Grinning Immolation、Seething Body。</li>
+</ul>
+<p><strong>巫妖（Lich）</strong>：Price of Power 更新說明；本身不消耗暴擊球的法術若可以，消耗一球造成 40% 更多傷害；不額外影響本身耗球的法術，實際機制不變。</p>
+<p><strong>深淵巫妖（Abyssal Lich）</strong>：Umbral Well 的 Umbral Souls 改動：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>召喚物</th>
+<th>舊版</th>
+<th>新版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>骷髏戰士（Skeletal Warrior）</td>
+<td>增加 15% 攻傷</td>
+<td>增加 10% 格擋</td>
+</tr>
+<tr>
+<td>骷髏狙擊手（Skeletal Sniper）</td>
+<td>增加 15% 投射物速度</td>
+<td>25% 穿透機率</td>
+</tr>
+<tr>
+<td>骷髏牧師（Skeletal Cleric）</td>
+<td>增加 30% ES 充能率</td>
+<td>增加 15% 最大 ES</td>
+</tr>
+<tr>
+<td>骷髏縱火者（Skeletal Arsonist）</td>
+<td>增加 15% 範圍</td>
+<td>增加 20% 點燃幅度</td>
+</tr>
+<tr>
+<td>骷髏風暴法師（Skeletal Storm Mage）</td>
+<td>增加 25% 法傷</td>
+<td>增加 20% 魔力再生率</td>
+</tr>
+<tr>
+<td>骷髏冰霜法師（Skeletal Frost Mage）</td>
+<td>增加 35% 最大 ES</td>
+<td>10% 額外冰傷</td>
+</tr>
+<tr>
+<td>骷髏蠻兵（Skeletal Brute）</td>
+<td>增加 60% 暈眩累積</td>
+<td>增加 25% 定身累積</td>
+</tr>
+<tr>
+<td>骷髏掠奪者（Skeletal Reaver）</td>
+<td>增加 6% 技能速度</td>
+<td>增加 20% 穿刺幅度</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.6 其他昇華</h3>
+<p><strong>神諭者（Oracle）</strong>：Harmony Within 圖騰技能增加 50% 消耗效率；Forced Outcome 必然暴擊每次未暴擊的暴擊傷害加成 30% 更少→50% 更少；First Sting 對未中毒敵人中毒機率 30%→50%，中毒幅度增加 80%→30%。</p>
+<p><strong>瓦拉斯塔門徒（Disciple of Varashta）</strong>：Kelari's Malediction 甲蟲生成頻率不再因技能效果持續時間增加而下降，改受冷卻恢復速度影響；Ruzhan's Trap 天賦及技能更名 Ruzhan's Gambit。</p>
+<p><strong>夏烏拉侍僧（Acolyte of Chayula）</strong></p>
+<ul>
+<li>Order of the Keepers：Keeper of the Flame 同伴使用插入長杖攻擊。</li>
+<li>Shared Teachings：Dreamer's Path 交換位置，引爆原身體；你或同伴近戰擊中給另一方 Flame Training，每層提供額外混沌攻擊傷害。</li>
+<li>The Unravelling 需 Waking Dream，改四選一：舊有效果，或使混沌傷害參與冰凍累積、易燃及點燃幅度、感電機率。</li>
+<li>Chayula's Gift 額外 20% 物傷轉混沌承受；移除 Inner Turmoil；Void Illusion 幻象視為 Shade，行為不變；Archon of Chayula 加 Sustained 標籤。</li>
+</ul>
+<p><strong>武聖（Martial Artist）</strong>：Hollow Form 使用中不能獲得暴擊球；Way of the Stone 石拳手套基礎暴擊率上限 +3%→+2%、攻擊範圍上限 32%→22%、ES 更快開始充能上限 55%→33%；每角色等級詞綴改為每 2 級。</p>
+<p><strong>元素祈喚者（Invoker）</strong></p>
+<ul>
+<li>I am the Blizzard／Thunder：額外冰／電傷 10%→15%。</li>
+<li>Unbound Avatar 元素傷害 40% More→50% More；所有傷害參與感電、點燃、冰緩、冰凍；移除額外異常機率或累積加成。</li>
+<li>...and Protect me from Harm：35% 更少閃避→25% 更少。</li>
+<li>Elemental Expression 改攻擊，火焰爆炸 100% 物轉火、Lv.1–20 95–296%；閃電弧光 100% 物轉電、85–265%；冰冷波浪 100% 物轉冰、75–234%。</li>
+</ul>
+</section><section class="chapter" id="set-1-8" data-set="1"><h2>八、裝備、技能與終局主要改動</h2><h3>8.1 法術武器技能等級</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>裝備</th>
+<th>詞綴</th>
+<th style="text-align:right">舊上限</th>
+<th style="text-align:right">新上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>長杖（Staff）</td>
+<td>所有法術</td>
+<td style="text-align:right">+6</td>
+<td style="text-align:right">+4</td>
+</tr>
+<tr>
+<td>長杖（Staff）</td>
+<td>特定標籤法術</td>
+<td style="text-align:right">+7</td>
+<td style="text-align:right">+5</td>
+</tr>
+<tr>
+<td>法杖（Wand）</td>
+<td>所有法術</td>
+<td style="text-align:right">+4</td>
+<td style="text-align:right">+3</td>
+</tr>
+<tr>
+<td>法杖（Wand）</td>
+<td>特定標籤法術</td>
+<td style="text-align:right">+5</td>
+<td style="text-align:right">+4</td>
+</tr>
+<tr>
+<td>法器（Focus）</td>
+<td>所有法術</td>
+<td style="text-align:right">+2</td>
+<td style="text-align:right">+1</td>
+</tr>
+</tbody>
+</table></div>
+<p>技能等級詞綴由後綴改為前綴；原 Increased 法術／指定傷害前綴改為 More Damage。公告稱最終數值仍待確定，一般較原值低，尤其高階。亦有新後綴，數值待定。</p>
+<h3>8.2 裝備製作（Crafting）</h3>
+<ul>
+<li>破裂石（Fracturing Orb）需至少 4 條可破裂詞綴（舊為至少 4 條詞綴）；褻瀆詞綴不能破裂。</li>
+<li>裂痕精髓（Essence of the Breach）+20% 最大品質改為破裂詞綴。</li>
+<li>阿德爾的傳承（Aldur's Legacy）生成符文不能插回原傳奇；新增 7 種傳承符文。</li>
+<li>傳承符文與插槽綁定（Socket-Bound），不可再用於武聖符文經脈刺青；<code>/reclaimsocketboundtattooedrunes</code> 取回。</li>
+<li>所有影響範圍內天賦的珠寶半徑 -30%，包含傳奇及現有珠寶。</li>
+<li>裝備自身品質硬上限 40%→50%，不含外部額外品質。</li>
+</ul>
+<h3>8.3 其他詞綴</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>詞綴</th>
+<th>舊 T1</th>
+<th>新 T1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>武器暴擊率</td>
+<td>+4.41–5% 基礎暴擊率</td>
+<td>增加 57–66% 區域暴擊率</td>
+</tr>
+<tr>
+<td>胸甲最大生命</td>
+<td>+200–214</td>
+<td>+225–250</td>
+</tr>
+<tr>
+<td>戒指火／冰／電／混沌傷害</td>
+<td>增加 27–30%</td>
+<td>增加 35–40%</td>
+</tr>
+<tr>
+<td>飾品施法速度</td>
+<td>增加 25–28%</td>
+<td>增加 21–24%</td>
+</tr>
+<tr>
+<td>法杖及法器施法速度</td>
+<td>增加 33–35%</td>
+<td>增加 28–30%</td>
+</tr>
+<tr>
+<td>長杖施法速度</td>
+<td>增加 50–52%</td>
+<td>增加 43–48%</td>
+</tr>
+<tr>
+<td>箭袋投射物速度</td>
+<td>增加 42–46%</td>
+<td>增加 36–40%</td>
+</tr>
+<tr>
+<td>箭袋弓技能傷害</td>
+<td>增加 51–58%</td>
+<td>增加 41–45%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>手套移除暴擊傷害加成詞綴，新增暴擊率詞綴。</li>
+<li>珠寶移除限定武器／技能的暴擊傷害加成；全類型新增通用暴擊傷害及暴擊異常狀態效果詞綴；移除珠寶及腐化固定詞綴的中毒機率。</li>
+<li>箭袋移除指定高階元素附加攻傷詞綴。</li>
+<li>雙手武器相對單手基礎傷害約 1.4→1.3 倍；雙手武器物理及元素附加傷害詞綴降低約 9%。</li>
+</ul>
+<h3>8.4 異界（Endgame Changes）</h3>
+<ul>
+<li>核心輿圖天賦樹重製，75 點可配滿；部分難度天賦改多選一，使提高難度可選。</li>
+<li>核心天賦點來自堡壘中圖示地圖或任務目標；可得數量多於需要，多數地圖可選擇不完成。</li>
+<li>移除自動完成堡壘地圖獲天賦點；聯盟巔峰 Boss 對應輿圖點 6→3，探險（Expedition）不受影響。</li>
+<li>指定 Boss 碎片不再受碑牌更多換界石詞綴影響，仍受換界石本身詞綴影響。</li>
+<li>The Jade Isles、Sacred Reservoir、Derelict Mansion、Sealed Vault、The Patriarch Halls、The Matriarch Halls 失敗不可重試。</li>
+<li>古代詞綴（Ancient Modifiers）不再出現於城市生態。</li>
+<li>Twilight Reliquary 新增 2,259 種閃耀傳奇；Corrupted Precursor Beacon 新增 48 種傳奇獎勵及劍、匕首、陷阱武器獎勵。</li>
+<li>所有武器可獲指定 of Unmaking 保證詞綴。</li>
+</ul>
+<h3>8.5 聯盟（League Changes）</h3>
+<ul>
+<li>Kingsmarch 廢墟擊敗 The Aberration 後可快速返船。</li>
+<li>Grand Expedition 的 Sloughed Gully 移除 Dormant Burrower 碰撞體積。</li>
+<li>譫妄（Delirium）碎片不必等遭遇結束才掉落。</li>
+<li>Amanamu's Void Omens 不再保證掉落；深淵預兆受物品數量影響但基礎掉率降低。</li>
+<li>改善繼續深淵 Boss 戰的互動按鈕；流亡者可在深淵附近出現而不必轉化 Lichborn。</li>
+<li>移除祭祀預兆 Omen of Chaotic Rarity、Quantity、Monsters、Effectiveness。</li>
+<li>Lament、Portent、Absent 三種項鏈出現權重由常見至稀有依次排列。</li>
+<li>召喚圓環符文僅相關檢查點已啟動時生成檢查點；未見 Aoife 便取得 Audience with the King，任務指引前往 Caer Tarth。</li>
+</ul>
+<hr/>
+</section><div class="set-heading" id="set-2"><span>SET 2</span><h2>重點整理及 Build 分析</h2><blockquote>
+<p>以下屬於上一份回答的分析、假設及研究方向，不是官方原文。尚未實測的機制與評分不得視作實際 DPS 或正式強度排名。</p>
+</blockquote>
+</div><section class="chapter" id="set-2-1" data-set="2"><h2>一、最重要的 20 項改動</h2><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>改動</th>
+<th>影響</th>
+<th>重要性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>天賦樹移除幾乎所有暴擊率</td>
+<td class="negative">大幅削弱</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>法術武器技能等級降低</td>
+<td class="negative">大幅削弱</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>技能等級改前綴</td>
+<td>製作重整</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>暴擊弱點（Critical Weakness）重製</td>
+<td class="negative">大幅削弱</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>範圍珠寶半徑 -30%</td>
+<td class="negative">大幅削弱</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>移除大量最大球數</td>
+<td class="negative">削弱</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>流血基礎傷害翻倍</td>
+<td class="positive">大幅強化</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>壞死毒素（Necrotic Poison）</td>
+<td>新 Build 方向</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>凋零改增加持續承傷</td>
+<td>機制重製</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>藥劑天賦</td>
+<td class="positive">大幅強化</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>四個新昇華</td>
+<td>新 Build 方向</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>十字弓及手榴彈</td>
+<td>有強有弱</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>圖騰由玩家支付技能消耗</td>
+<td class="negative">削弱</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>曝曬 -20%→-30%</td>
+<td class="positive">強化</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>冰凍／釘身多次消耗</td>
+<td class="positive">強化</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>旗幟取消共用上限</td>
+<td class="positive">強化</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>護符插槽上限 3→6</td>
+<td class="positive">強化</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>傳奇重製</td>
+<td>Build 多樣化</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>傳承符文插槽綁定</td>
+<td class="negative">削弱</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>核心輿圖只需 75 點</td>
+<td>體驗改善</td>
+<td>★★★★</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="chapter" id="set-2-2" data-set="2"><h2>二、核心 Buff／Nerf 數值分析</h2><h3>2.1 流血（Bleeding）</h3>
+<p>基礎流血 DPS 15%→30%，提升 100%；怪物身上完整持續時間傷害由 75%→240%，提升 220%。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>假設 100,000 減免前物傷擊中</th>
+<th style="text-align:right">舊版</th>
+<th style="text-align:right">新版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流血 DPS</td>
+<td style="text-align:right">15,000</td>
+<td style="text-align:right">30,000</td>
+</tr>
+<tr>
+<td>持續時間</td>
+<td style="text-align:right">5 秒</td>
+<td style="text-align:right">8 秒</td>
+</tr>
+<tr>
+<td>總傷害</td>
+<td style="text-align:right">75,000</td>
+<td style="text-align:right">240,000</td>
+</tr>
+</tbody>
+</table></div>
+<div class="viz"><div class="metric"><b>基礎 DPS（%）</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:6.25%"></i></div><strong>15</strong></div><div class="barline"><span>新版</span><div class="track"><i class="good" style="width:12.50%"></i></div><strong>30</strong></div></div><div class="metric"><b>完整流血總傷害（%）</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:31.25%"></i></div><strong>75</strong></div><div class="barline"><span>新版</span><div class="track"><i class="good" style="width:100.00%"></i></div><strong>240</strong></div></div></div>
+<p>Rake 移除原 100% 更多流血幅度，可能抵銷基礎流血 DPS 翻倍。部分天賦及輔助不再提供流血機率，穩定施加來源更重要。</p>
+<h3>2.2 刺客中毒（Assassin Poison）</h3>
+<p>普通中毒基礎 4 秒 → 傷害加快 30% → 中毒結束 → 20% 機率重施為固定 20 秒壞死毒素，80% 直接結束。壞死毒素不受普通中毒上限限制。敵人已有普通中毒時不能重新施加；判定在中毒結束而非每次擊中，不能單靠高攻速疊毒。</p>
+<div class="calculator" data-calc="poison"><div class="eyebrow">INTERACTIVE CALCULATOR</div><label for="duration">普通中毒原始持續時間<output id="duration-display">4 秒</output></label><input data-unit=" 秒" id="duration" max="10" min="0.5" step="0.1" type="range" value="4"/><label for="faster">中毒傷害加快幅度<output id="faster-display">30%</output></label><input data-unit="%" id="faster" max="200" min="30" step="5" type="range" value="30"/><div class="calc-results"><div><small>普通中毒實際持續時間</small><strong id="actual">—</strong></div><div><small>理論平均壞死毒素層數</small><strong id="stacks">—</strong></div><div><small>每分鐘普通中毒結束次數</small><strong id="expiry">—</strong></div><div><small>每分鐘預期壞死毒素</small><strong id="procs">—</strong></div></div><p class="note">假設加快傷害會相應縮短普通中毒時間、立即重新施加、獨立判定，且壞死毒素固定存在 20 秒。僅為數學模型。</p></div>
+<p>研究方向：高單次中毒傷害、縮短普通中毒時間、增加壞死毒素生成效率。重施傷害快照及持續時間互動未確認，不能當作實際 Boss DPS。</p>
+<h3>2.3 暴擊弱點（Critical Weakness）</h3>
+<p>舊版每層 +1% 基礎暴擊率、上限 20；新版 +1% 最終暴擊率、上限 10。</p>
+<p>例：基礎 8%、增加 300% 暴擊率，舊版 (8%+20%)×4=112%（上限 100%），新版 8%×4+10%=42%。尚未計入天賦暴擊率移除。刺客印記可施加 10 層增加 42% 幅度的暴擊弱點，仍不同於舊版基礎暴擊率加成。</p>
+<div class="calculator" data-calc="crit"><div class="eyebrow">INTERACTIVE CALCULATOR</div><label for="baseCrit">武器／技能基礎暴擊率<output id="baseCrit-display">8%</output></label><input data-unit="%" id="baseCrit" max="20" min="5" step="0.5" type="range" value="8"/><label for="incCrit">Increased Critical Hit Chance<output id="incCrit-display">300%</output></label><input data-unit="%" id="incCrit" max="800" min="0" step="25" type="range" value="300"/><div class="calc-results"><div><small>舊版暴擊率</small><strong id="oldCrit">—</strong></div><div><small>新版暴擊率</small><strong id="newCrit">—</strong></div></div><p class="note">假設兩版均達暴擊弱點層數上限，未計其他 More／Less、效果幅度及特殊暴擊機制。</p></div>
+<h3>2.4 法術技能等級（Gem Level）</h3>
+<div class="viz"><div class="metric"><b>長杖／所有法術</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:85.71%"></i></div><strong>6</strong></div><div class="barline"><span>新版</span><div class="track"><i class="bad" style="width:57.14%"></i></div><strong>4</strong></div></div><div class="metric"><b>長杖／指定法術</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:100.00%"></i></div><strong>7</strong></div><div class="barline"><span>新版</span><div class="track"><i class="bad" style="width:71.43%"></i></div><strong>5</strong></div></div><div class="metric"><b>法杖／所有法術</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:57.14%"></i></div><strong>4</strong></div><div class="barline"><span>新版</span><div class="track"><i class="bad" style="width:42.86%"></i></div><strong>3</strong></div></div><div class="metric"><b>法杖／指定法術</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:71.43%"></i></div><strong>5</strong></div><div class="barline"><span>新版</span><div class="track"><i class="bad" style="width:57.14%"></i></div><strong>4</strong></div></div><div class="metric"><b>法器／所有法術</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:28.57%"></i></div><strong>2</strong></div><div class="barline"><span>新版</span><div class="track"><i class="bad" style="width:14.29%"></i></div><strong>1</strong></div></div></div>
+<p>技能等級前後綴互換、Increased→More 傷害、施法速度削弱。假設每級技能提供 12% 更多基礎傷害，少兩級為 1÷1.12²=79.72%，即約 -20.3%。新版 More 武器詞綴或補回部分，不能直接當作全 Build DPS。</p>
+<h3>2.5 珠寶半徑 -30%</h3>
+<div class="viz radius"><svg aria-label="新版珠寶覆蓋圓半徑為舊版70%" role="img" viewbox="0 0 300 180"><circle cx="150" cy="90" fill="#8e9db022" r="80" stroke="#9daaba" stroke-dasharray="5 4"></circle><circle cx="150" cy="90" fill="#e578672c" r="56" stroke="#e57867" stroke-width="2"></circle><circle cx="150" cy="90" fill="#e6d5b4" r="3"></circle><path d="M150 90H230" stroke="#9daaba"></path><path d="M150 90V34" stroke="#e57867"></path><text fill="#b7c2cf" font-size="11" x="208" y="82">100%</text><text fill="#e57867" font-size="11" x="157" y="47">70%</text></svg><div><b>舊版面積 100%</b><strong class="negative">新版面積 49%</strong><small>幾何示意，不是實際天賦樹</small></div></div>
+<p>理論圓形面積為 0.7²=49%，即 -51%；實際天賦點覆蓋並不必然同比例。範圍珠寶、Time-Lost Jewels 等配置需新版天賦樹確認。</p>
+<h3>2.6 藥劑（Flasks）</h3>
+<div class="viz"><div class="metric"><b>魔力藥劑恢復率（%）</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:40.00%"></i></div><strong>10</strong></div><div class="barline"><span>新版</span><div class="track"><i class="good" style="width:100.00%"></i></div><strong>25</strong></div></div></div><div class="viz"><div class="metric"><b>生命藥劑恢復量（%）</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:50.00%"></i></div><strong>10</strong></div><div class="barline"><span>新版</span><div class="track"><i class="good" style="width:100.00%"></i></div><strong>20</strong></div></div></div><div class="viz"><div class="metric"><b>每秒藥劑充能</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:40.00%"></i></div><strong>0.1</strong></div><div class="barline"><span>新版</span><div class="track"><i class="good" style="width:100.00%"></i></div><strong>0.25</strong></div></div></div><div class="viz"><div class="metric"><b>Lv.20 Alchemist’s Boon</b><div class="barline"><span>舊版</span><div class="track"><i class="old" style="width:34.33%"></i></div><strong>0.23</strong></div><div class="barline"><span>新版</span><div class="track"><i class="good" style="width:100.00%"></i></div><strong>0.67</strong></div></div></div>
+<p>Alchemist's Boon 由 Tier 14→4；20% 品質額外每秒充能 0.03→0.10。追獵者（Pathfinder）可研究 Boss 長時間續航、高生命恢復、Trarthan Ingenuity 魔力藥劑驅動手榴彈。</p>
+<h3>2.7 凋零（Withered）</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>傷害</th>
+<th>舊版 10 層</th>
+<th>新版 10 層</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混沌擊中</td>
+<td>+50% 承傷</td>
+<td>無</td>
+</tr>
+<tr>
+<td>混沌 DoT</td>
+<td>+50%</td>
+<td>+50%</td>
+</tr>
+<tr>
+<td>流血</td>
+<td>無</td>
+<td>+50%</td>
+</tr>
+<tr>
+<td>點燃</td>
+<td>無</td>
+<td>+50%</td>
+</tr>
+<tr>
+<td>其他 DoT</td>
+<td>無</td>
+<td>+50%</td>
+</tr>
+</tbody>
+</table></div>
+<p>假設沒有其他承傷加成，混沌擊中失去 50% 承傷，相當於 1÷1.5−1=−33.33%。Withering Disintegration 可恢復對混沌擊中效果，但角色不能造成 DoT。</p>
+</section><section class="chapter" id="set-2-3" data-set="2"><h2>三、新昇華開發方向</h2><h4>潛入者（Infiltrator）</h4><div class="viz"><div class="scoreline"><div><b>清圖潛力</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div><div class="scoreline"><div><b>Boss 潛力</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div><div class="scoreline"><div><b>生存潛力</b><small></small></div><div class="track"><i class="good" style="width:80%"></i></div><strong>8.0</strong></div><div class="scoreline"><div><b>開荒潛力</b><small></small></div><div class="track"><i class="good" style="width:70%"></i></div><strong>7.0</strong></div><div class="scoreline"><div><b>機制開發空間</b><small></small></div><div class="track"><i class="good" style="width:100%"></i></div><strong>10.0</strong></div></div><h4>刺客（Assassin）</h4><div class="viz"><div class="scoreline"><div><b>清圖潛力</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div><div class="scoreline"><div><b>Boss 潛力</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div><div class="scoreline"><div><b>生存潛力</b><small></small></div><div class="track"><i class="good" style="width:70%"></i></div><strong>7.0</strong></div><div class="scoreline"><div><b>開荒潛力</b><small></small></div><div class="track"><i class="good" style="width:70%"></i></div><strong>7.0</strong></div><div class="scoreline"><div><b>機制開發空間</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div></div><h4>騎士（Knight）</h4><div class="viz"><div class="scoreline"><div><b>清圖潛力</b><small></small></div><div class="track"><i class="good" style="width:80%"></i></div><strong>8.0</strong></div><div class="scoreline"><div><b>Boss 潛力</b><small></small></div><div class="track"><i class="good" style="width:80%"></i></div><strong>8.0</strong></div><div class="scoreline"><div><b>生存潛力</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div><div class="scoreline"><div><b>開荒潛力</b><small></small></div><div class="track"><i class="good" style="width:80%"></i></div><strong>8.0</strong></div><div class="scoreline"><div><b>機制開發空間</b><small></small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div></div>
+<p>評分是根據已公布機制的初步研究價值，未有 PoB 或實戰數據。Master at Arms 未有完整昇華數據，不評分。</p>
+<h3>3.1 潛入者（Infiltrator）</h3>
+<p><strong>A. 符文結界（Runic Ward）</strong> — Target: Cadigan's Forge 將胸甲護甲／閃避與 ES 轉為額外最大符文結界。新版 Lv.20 地脈（Leylines）提供 29% 更多傷害，不再只限法術傷害。免費保留及 100% 增加符文結界消耗效率，值得研究攻擊與法術配置。</p>
+<div class="calculator" data-calc="ward"><div class="eyebrow">INTERACTIVE CALCULATOR</div><label for="armour">胸甲護甲值<output id="armour-display">0</output></label><input data-unit="" id="armour" max="5000" min="0" step="100" type="range" value="0"/><label for="evasion">胸甲閃避值<output id="evasion-display">0</output></label><input data-unit="" id="evasion" max="5000" min="0" step="100" type="range" value="0"/><label for="es">胸甲能量護盾<output id="es-display">1000</output></label><input data-unit="" id="es" max="2000" min="0" step="25" type="range" value="1000"/><div class="calc-results"><div><small>額外基礎最大 Runic Ward</small><strong id="ward">—</strong></div></div><p class="note">只計胸甲本身數值，未計其他最大符文結界加成。按前次模型取整，遊戲實際取整方式待確認。</p></div>
+<p><strong>B. 陷阱／危險物（Trap／Hazard）</strong> — Expert Planning +30% CDR／+1 次數；Leave No Trace 引爆技能 20% More；Dart Traps 額外飛鏢；Izaro's Prototype 自動引爆、重新啟動。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">增加冷卻恢復率</th>
+<th style="text-align:right">脈衝間隔</th>
+<th style="text-align:right">每秒脈衝</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">2.00 秒</td>
+<td style="text-align:right">0.50</td>
+</tr>
+<tr>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">1.54 秒</td>
+<td style="text-align:right">0.65</td>
+</tr>
+<tr>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">1.00 秒</td>
+<td style="text-align:right">1.00</td>
+</tr>
+<tr>
+<td style="text-align:right">200%</td>
+<td style="text-align:right">0.67 秒</td>
+<td style="text-align:right">1.50</td>
+</tr>
+<tr>
+<td style="text-align:right">300%</td>
+<td style="text-align:right">0.50 秒</td>
+<td style="text-align:right">2.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>仍需考慮準備時間（Arming Time），不能把所有脈衝當有效引爆。</p>
+<p><strong>C. 幽影穿刺（Spectral Impale）</strong> — 提取附加混沌傷害、範圍爆炸、神經毒素控制與增加 20% 混沌承傷；Maligaro's Extraction 每次使用最多提取 50 層。需確認如何突破一般 20 層上限、提取速度、Boss 實際命中次數。</p>
+<h3>3.2 刺客（Assassin）</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>核心機制</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中毒</td>
+<td>Lethal Venom</td>
+<td>長時間 Boss</td>
+</tr>
+<tr>
+<td>連殺</td>
+<td>Soul Collector</td>
+<td>高密度刷圖</td>
+</tr>
+<tr>
+<td>潛行偏斜</td>
+<td>Veil of Night + Elusive Shade</td>
+<td>生存</td>
+</tr>
+<tr>
+<td>黑暗</td>
+<td>Dark Fortune</td>
+<td>高傷伏擊</td>
+</tr>
+</tbody>
+</table></div>
+<p>連殺的 25／150／250／1000 門檻：15% 更多閃避與 ES、附近敵人 Haunted、增加 8% 技能速度、傳奇敵人撲殺與增加 100% 門檻。若傳奇基礎撲殺 5% 不變，相當於 10% 生命撲殺（待確認）。黑暗預設 30 點、每點 2% More，全部消耗時理論 60% More，非持續傷害。</p>
+<h3>3.3 騎士（Knight）</h3>
+<p>侍從（Summon Squire）能裝備物品與技能。假設 20% More 每種不同技能線性累積：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">過去 8 秒不同技能數量</th>
+<th style="text-align:right">更多傷害</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">20%</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">40%</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">60%</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">80%</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">120%</td>
+</tr>
+</tbody>
+</table></div>
+<p>若穩定使用五種技能，即 100% 更多傷害；80% 更少承傷相當於五倍有效傷害承受能力（不計其他防禦）。可研究本體防禦及增益、侍從輸出。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>戰旗</th>
+<th>研究價值</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卡爾葛（Kalguuran Standard）</td>
+<td>★★★★★</td>
+<td>高頻符文爆炸及觸電</td>
+</tr>
+<tr>
+<td>艾茲麥（Ezomyte Standard）</td>
+<td>★★★★★</td>
+<td>自動詛咒、光環輔助</td>
+</tr>
+<tr>
+<td>卡魯（Karui Standard）</td>
+<td>★★★★</td>
+<td>戰吼、重擊爆炸</td>
+</tr>
+<tr>
+<td>馬拉克斯（Maraketh Standard）</td>
+<td>★★★★</td>
+<td>旋風、致盲控場</td>
+</tr>
+<tr>
+<td>瓦爾（Vaal Standard）</td>
+<td>★★★</td>
+<td>物理 DoT</td>
+</tr>
+</tbody>
+</table></div>
+<p>每種類旗幟可放一面，不再共用上限；榮耀需求 200→100。多旗幟值得研究，實際觸發／傷害限制待驗證。</p>
+</section><section class="chapter" id="set-2-4" data-set="2"><h2>四、原有 Build 的 Buff／Nerf</h2><h3>4.1 技能改動</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>主要改動</th>
+<th>評估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電球（Spark）</td>
+<td>同批投射物重複擊中間隔 0.66→1 秒</td>
+<td class="negative">大 Nerf</td>
+</tr>
+<tr>
+<td>冬之眼（Eye of Winter）</td>
+<td>基礎傷害、投射物數、首擊倍率及施法速度削弱</td>
+<td class="negative">極大 Nerf</td>
+</tr>
+<tr>
+<td>閃電傳導（Lightning Conduit）</td>
+<td>移除 CD、降低基礎傷害、2.4 秒施法</td>
+<td class="negative">偏 Nerf</td>
+</tr>
+<tr>
+<td>暴擊時施放（Cast on Critical）</td>
+<td>移除隱藏能量獲取倍率</td>
+<td class="negative">Nerf</td>
+</tr>
+<tr>
+<td>火焰風暴（Firestorm）</td>
+<td>基礎傷害提高、火灌注 100% More</td>
+<td class="positive">大 Buff</td>
+</tr>
+<tr>
+<td>焚燒（Incinerate）</td>
+<td>Lv.20 DPS 57.6→201.4</td>
+<td class="positive">極大 Buff</td>
+</tr>
+<tr>
+<td>靈魂吸取（Essence Drain）</td>
+<td>後期技能成長改善</td>
+<td class="positive">後期 Buff</td>
+</tr>
+<tr>
+<td>龍捲風（Tornado）</td>
+<td>50% 更多物傷、新三元素標籤</td>
+<td class="positive">大 Buff</td>
+</tr>
+<tr>
+<td>法術圖騰（Spell Totem）</td>
+<td>每耗一球 More 10%→20%</td>
+<td class="positive">傷害 Buff</td>
+</tr>
+<tr>
+<td>完美打擊（Perfect Strike）</td>
+<td>移動蓄力</td>
+<td class="positive">操作 Buff</td>
+</tr>
+<tr>
+<td>超級蓄力重擊（Supercharged Slam）</td>
+<td>移動蓄力</td>
+<td class="positive">操作 Buff</td>
+</tr>
+<tr>
+<td>迅速射擊（Rapid Shot）</td>
+<td>不再過熱</td>
+<td class="positive">大 Buff</td>
+</tr>
+<tr>
+<td>地脈（Leylines）</td>
+<td>More Spell Damage→More Damage</td>
+<td class="positive">強化</td>
+</tr>
+<tr>
+<td>Twister</td>
+<td>傷害及重複命中頻率下降</td>
+<td class="negative">大 Nerf</td>
+</tr>
+</tbody>
+</table></div>
+<div class="viz"><p class="note">只比較指定基礎數值，並非整個 Build DPS。</p><div class="metric"><b>Incinerate · Lv.20 基礎 DoT</b><div class="barline"><div class="track"><i class="good" style="width:99.86%"></i></div><strong class="positive">+249.7%</strong></div></div><div class="metric"><b>Wind Serpent’s Fury · Lv.20</b><div class="barline"><div class="track"><i class="good" style="width:40.00%"></i></div><strong class="positive">+100.0%</strong></div></div><div class="metric"><b>Tornado · 基礎物傷</b><div class="barline"><div class="track"><i class="good" style="width:20.00%"></i></div><strong class="positive">+50.0%</strong></div></div><div class="metric"><b>Essence Drain · Lv.30</b><div class="barline"><div class="track"><i class="good" style="width:8.43%"></i></div><strong class="positive">+21.1%</strong></div></div><div class="metric"><b>Spark · 同批命中頻率上限</b><div class="barline"><div class="track"><i class="bad" style="width:13.60%"></i></div><strong class="negative">-34.0%</strong></div></div><div class="metric"><b>Twister · Lv.20 傷害倍率</b><div class="barline"><div class="track"><i class="bad" style="width:10.52%"></i></div><strong class="negative">-26.3%</strong></div></div><div class="metric"><b>Eye of Winter · 每秒碎片數</b><div class="barline"><div class="track"><i class="bad" style="width:13.33%"></i></div><strong class="negative">-33.3%</strong></div></div></div>
+<h3>4.2 手榴彈 Build（Grenadier）</h3>
+<ul>
+<li>Nerf：十字弓每發一顆手榴彈消耗一次 CD，額外手榴彈改快速連發；雙手武器傷害及附加詞綴降低。</li>
+<li>Buff：新冷卻恢復機制；Cooldown Recovery I／II 25%／30%→30%／40%；Explosive Grenade、Cluster Grenade 熱量消耗 15→5；Gas Grenade Lv.20 CD 次數 3→6、爆傷 612%→735%；Trarthan Ingenuity 解鎖其他武術武器；Adhesive Grenades II 最多 40% More；Long Fuse I／II 可提早引爆。</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>傳統十字弓</th>
+<th>新魔力藥劑手榴彈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資源</td>
+<td>技能冷卻</td>
+<td>魔力藥劑充能</td>
+</tr>
+<tr>
+<td>武器</td>
+<td>十字弓</td>
+<td>任何主手武術武器</td>
+</tr>
+<tr>
+<td>投資</td>
+<td>冷卻恢復</td>
+<td>藥劑充能及武器</td>
+</tr>
+<tr>
+<td>昇華</td>
+<td>潛入者、傭兵系</td>
+<td>追獵者、潛入者</td>
+</tr>
+<tr>
+<td>問題</td>
+<td>多投射物消耗更多 CD</td>
+<td>能否維持每次 10 充能</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.3 瓦拉斯塔門徒（Disciple of Varashta）</h3>
+<p>沒有直接大幅數值削弱；Kelari's Malediction 甲蟲生成頻率改受冷卻恢復速度影響。可研究高 CDR、延長持續時間且不降低生成頻率、同時提高頻率及持續時間。仍受法術技能等級、珠寶半徑、暴擊系統全域改動影響。</p>
+</section><section class="chapter" id="set-2-5" data-set="2"><h2>五、重要傳奇裝備 Watch List</h2><p>名稱未核實者保留英文，不套用 POE1 譯名。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>傳奇</th>
+<th>改動重點</th>
+<th>評估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aegis Aurora</td>
+<td>新增，完整詞綴未列</td>
+<td>留意</td>
+</tr>
+<tr>
+<td>Kaom's Roots</td>
+<td>新增</td>
+<td>留意</td>
+</tr>
+<tr>
+<td>Seven-League Step</td>
+<td>新增</td>
+<td>開荒潛力</td>
+</tr>
+<tr>
+<td>Abyssus</td>
+<td>新增</td>
+<td>物理暴擊潛力</td>
+</tr>
+<tr>
+<td>Blood Price</td>
+<td>血魔法、生命消耗附加物理傷害</td>
+<td>新核心</td>
+</tr>
+<tr>
+<td>Zerphi's Serape</td>
+<td>生命再生可溢出、靈魂吞噬</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>The Belly of the Beast</td>
+<td>生命藥劑恢復可溢出</td>
+<td>藥劑潛力</td>
+</tr>
+<tr>
+<td>Idle Hands</td>
+<td>自動生成分身施法</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>Gloomform</td>
+<td>附近致盲、新暗影分身</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>Stone of Lazhwar</td>
+<td>依當前魔力提供格擋</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>Doryani's Prototype</td>
+<td>新增 -20 至 -40% 電抗</td>
+<td>負電抗方向</td>
+</tr>
+<tr>
+<td>The Adorned</td>
+<td>腐化魔法／稀有珠寶效果上限下降</td>
+<td class="negative">大 Nerf</td>
+</tr>
+<tr>
+<td>Rathpith Globe</td>
+<td>每 100 生命暴擊率加成 3%→1%</td>
+<td class="negative">暴擊 Nerf</td>
+</tr>
+<tr>
+<td>Melting Maelstrom</td>
+<td>同時只一個藥劑效果</td>
+<td class="negative">大 Nerf</td>
+</tr>
+<tr>
+<td>Olroth's Resolve</td>
+<td>移除藥劑期間 Runic Ward 再生</td>
+<td>重製</td>
+</tr>
+<tr>
+<td>Umbilicus Immortalis</td>
+<td>不死召喚物不能被擊殺</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>Pandemonius</td>
+<td>對冰凍敵人擊中視抗性反轉</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>Splinter of Lorrata</td>
+<td>中毒改為壞死毒素</td>
+<td>高潛力</td>
+</tr>
+<tr>
+<td>Headhunter</td>
+<td>力敏減半、新特殊腐化</td>
+<td>有強有弱</td>
+</tr>
+<tr>
+<td>Runeseeker's Call</td>
+<td>符文效果 200%→100%，大星傷害降</td>
+<td class="negative">大 Nerf</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The Adorned 削弱</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>珠寶</th>
+<th style="text-align:right">舊最高 Roll</th>
+<th style="text-align:right">新最高 Roll</th>
+<th>基礎 20% 詞綴舊→新</th>
+<th style="text-align:right">詞綴效益下降</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腐化魔法</td>
+<td style="text-align:right">150%</td>
+<td style="text-align:right">127%</td>
+<td>50%→45.4%</td>
+<td style="text-align:right">-9.2%</td>
+</tr>
+<tr>
+<td>腐化稀有</td>
+<td style="text-align:right">75%</td>
+<td style="text-align:right">29%</td>
+<td>35%→25.8%</td>
+<td style="text-align:right">-26.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>未計珠寶位置及可用詞綴改動。</p>
+</section><section class="chapter" id="set-2-6" data-set="2"><h2>六、開荒／後期研究優先次序</h2><div class="viz"><div class="scoreline"><div><b>01 · 潛入者 — 陷阱／危險物</b><small>冷卻恢復、自動重新啟動、多重引爆</small></div><div class="track"><i class="good" style="width:95.0%"></i></div><strong>9.5</strong></div><div class="scoreline"><div><b>02 · 潛入者 — Runic Ward</b><small>高結界、免費保留、More Damage</small></div><div class="track"><i class="good" style="width:93.0%"></i></div><strong>9.3</strong></div><div class="scoreline"><div><b>03 · 追獵者 — 藥劑／手榴彈</b><small>藥劑 Buff、充能消耗</small></div><div class="track"><i class="good" style="width:92.0%"></i></div><strong>9.2</strong></div><div class="scoreline"><div><b>04 · 刺客 — 壞死毒素</b><small>突破普通中毒層數</small></div><div class="track"><i class="good" style="width:90%"></i></div><strong>9.0</strong></div><div class="scoreline"><div><b>05 · 流血決鬥者</b><small>流血基礎及持續時間提升</small></div><div class="track"><i class="good" style="width:89.0%"></i></div><strong>8.9</strong></div><div class="scoreline"><div><b>06 · 騎士 — 侍從</b><small>可配置武器及技能的同伴</small></div><div class="track"><i class="good" style="width:88.0%"></i></div><strong>8.8</strong></div><div class="scoreline"><div><b>07 · 獄火師 — 惡魔召喚物</b><small>契約、獄火犬及惡魔法師</small></div><div class="track"><i class="good" style="width:86.0%"></i></div><strong>8.6</strong></div><div class="scoreline"><div><b>08 · 混沌 DoT／Decay</b><small>後期成長及新衰敗</small></div><div class="track"><i class="good" style="width:85.0%"></i></div><strong>8.5</strong></div><div class="scoreline"><div><b>09 · 騎士 — 多旗幟</b><small>旗幟限制放寬</small></div><div class="track"><i class="good" style="width:84.0%"></i></div><strong>8.4</strong></div><div class="scoreline"><div><b>10 · 瓦拉斯塔門徒 — Kelari</b><small>甲蟲頻率改受冷卻恢復影響</small></div><div class="track"><i class="good" style="width:82.0%"></i></div><strong>8.2</strong></div></div>
+<p>評分為研究價值及開發潛力，不代表實戰排名或開荒保證。</p>
+</section><section class="chapter" id="set-2-7" data-set="2"><h2>七、研究結論</h2><p>優先研究五項：潛入者 Izaro's Prototype 高頻重複引爆；潛入者 Runic Ward + Leylines 生存及 More Damage；追獵者 Trarthan Ingenuity 永續充能；刺客 Necrotic Poison 普通中毒結束頻率；騎士 Summon Squire 裝備、技能等級及輔助縮放。原本滿暴、高技能等級、多珠寶、大量暴擊球 Build 需要重算。</p>
+</section><section class="chapter" id="set-2-8" data-set="2"><h2>八、資料範圍及限制</h2><ul>
+<li>來源：使用者提供的 POE2 1.0.0 英文公告及六張昇華圖片；本頁將前次兩套回答重整為單一 HTML，部分句子為排版而精簡，但保留主要數值及分析。不是新增的全文翻譯。</li>
+<li>未完成逐條翻譯部分：完整傳奇裝備、輔助寶石、武器底材、寶石品質及 Bug Fix 等。武器大師（Master at Arms）未有完整昇華圖片。</li>
+<li>新名稱與未核實中文名稱均為暫譯。後續可核對 <a href="https://poe2db.tw/tw/">POE2DB 繁體中文版</a>、<a href="https://poe2db.tw/us/">英文版</a> 及 <a href="https://www.pathofexile.com/forum">官方論壇</a>。</li>
+<li>數學模型、Build 評分與互動機制並非實測；不應視為正式版 DPS 保證。</li>
+</ul>
+</section><footer class="footer">POE2 1.0.0 玩家整理筆記 · 非官方資料 · 本頁可離線使用，無外部程式庫依賴。</footer></main></div><button class="backtop" id="backtop" aria-label="返回頁頂">↑ 頂部</button><script>
+const $=id=>document.getElementById(id);const val=id=>Number($(id).value);const fmt=(x,d=2)=>Number(x).toFixed(d);function put(id,s){$(id).textContent=s}function update(){document.querySelectorAll('.calculator input').forEach(e=>put(e.id+'-display',e.value+e.dataset.unit));const t=val('duration')/(1+val('faster')/100);put('actual',fmt(t)+' 秒');put('stacks',fmt(4/t)+' 層');put('expiry',fmt(60/t,1));put('procs',fmt(12/t,1));const b=val('baseCrit'),m=1+val('incCrit')/100;put('oldCrit',fmt(Math.min(100,(b+20)*m),1)+'%');put('newCrit',fmt(Math.min(100,b*m+10),1)+'%');put('ward','+'+(Math.floor((val('armour')+val('evasion'))/5)+2*Math.floor(val('es')/5)).toLocaleString());}document.querySelectorAll('.calculator input').forEach(e=>e.addEventListener('input',update));update();
+const menu=$('menu'),side=$('sidebar');menu.addEventListener('click',()=>{const open=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});side.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{side.classList.remove('open');menu.setAttribute('aria-expanded','false')}));$('theme').addEventListener('click',()=>{const light=document.documentElement.classList.toggle('light');$('theme').textContent=light?'深色':'淺色';try{localStorage.setItem('poe2-theme',light?'light':'dark')}catch(e){}});try{if(localStorage.getItem('poe2-theme')==='light'){document.documentElement.classList.add('light');$('theme').textContent='深色'}}catch(e){}
+const search=$('search'),results=$('results');const chapters=[...document.querySelectorAll('.chapter')];const index=chapters.flatMap(c=>{let head=c.querySelector('h2').textContent,parts=[],current={title:head,text:'',id:c.id,set:c.dataset.set};for(const el of c.children){if(/^H[34]$/.test(el.tagName)){parts.push(current);el.id=c.id+'-sub-'+parts.length;current={title:el.textContent,text:'',id:el.id,set:c.dataset.set};}else{current.text+=' '+el.textContent}}parts.push(current);return parts});function doSearch(){const q=search.value.trim().toLocaleLowerCase();results.replaceChildren();if(!q){results.hidden=true;return}let terms=q.split(/\s+/);let matched=index.filter(r=>terms.every(t=>(r.title+' '+r.text).toLocaleLowerCase().includes(t)));let label=document.createElement('small');label.textContent='搜尋結果：'+matched.length+' 個段落（最多顯示 50 個）';results.append(label);for(const r of matched.slice(0,50)){let a=document.createElement('a');a.href='#'+r.id;a.textContent='SET '+r.set+' · '+r.title;let desc=document.createElement('small');let pos=r.text.toLocaleLowerCase().indexOf(terms[0]);let start=Math.max(0,pos-25);desc.textContent=(start?'…':'')+r.text.trim().slice(start,start+110)+'…';a.append(desc);a.addEventListener('click',()=>{results.hidden=true;search.blur()});results.append(a)}results.hidden=false}search.addEventListener('input',doSearch);search.addEventListener('focus',doSearch);document.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;side.classList.remove('open');menu.setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{if(!results.contains(e.target)&&e.target!==search)results.hidden=true});$('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));if('IntersectionObserver'in window){let obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){side.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.dataset.nav===e.target.id))}}},{rootMargin:'-15% 0px -70% 0px'});chapters.forEach(c=>obs.observe(c))}
+</script></body></html>
